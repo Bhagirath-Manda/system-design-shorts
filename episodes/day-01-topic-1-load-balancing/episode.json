@@ -3,171 +3,274 @@
   "day": 1,
   "topic_number": 1,
   "title": "Load Balancing",
-  "series_label": "SYSTEM DESIGN • DAY 01",
-  "topic_badge": "LOAD BALANCING",
-  "footer": "SAVE FOR INTERVIEWS • PART 2 AT 7 PM IST",
-  "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "+12%",
+  "series_mark": "SYSTEM DESIGN • DAY 01",
+  "chirp_voice": "hi-IN-Chirp3-HD-Charon",
+  "chirp_rate": 1.0,
+  "edge_voice": "hi-IN-MadhurNeural",
+  "edge_rate": "+4%",
   "youtube": {
-    "title": "Chai Stall Se Load Balancing Samjho! ☕ System Design Day 01 #Shorts",
-    "description": "Agar subah 9 baje poora office ek hi chai stall par aa jaaye toh kya hoga? Bilkul wahi hota hai ek akele server ke saath!\n\nIs animated Short mein samjho:\n- Load Balancer kya hota hai\n- Single Server kyun crash hota hai (503)\n- Health checks se Zero Downtime kaise milta hai\n- Round Robin vs Weighted vs Least Connections\n- Layer 4 vs Layer 7 Load Balancing\n\nFull notes & Java code: https://github.com/Bhagirath-Manda/System-design/tree/main/Day-01\n\n#Shorts #SystemDesign #Hinglish #Backend #Coding #SoftwareEngineering #LoadBalancing #InterviewPrep",
-    "tags": ["SystemDesign", "LoadBalancing", "Shorts", "Hinglish", "Backend", "Coding", "SoftwareEngineering", "InterviewPrep", "Java"]
+    "title": "Chai Tapri Se Load Balancing Samjho! (Zero Downtime Secret) #Shorts",
+    "description": "Monday subah 9 baje agar poora IT park ek hi Raju Chai Stall par aa jaaye toh kya hoga? Bilkul wahi hota hai jab lakhon users ek hi server par aa jaate hain!\n\nIs Hinglish animated documentary Short mein step-by-step samjho:\n- Single Server kyun crash hota hai (Error 503)\n- Load Balancer kya hota hai & Health Checks se Zero Downtime kaise milta hai\n- Round Robin vs Weighted Round Robin vs Least Connections\n- Layer 4 (Express Laser Gate) vs Layer 7 (Smart Menu Waiter)\n- Real-world tech (AWS ALB, NGINX, Cloudflare, HAProxy) + Interview Gold Rule!\n\nFull notes & runnable Java code:\nhttps://github.com/Bhagirath-Manda/System-design/tree/main/Day-01\n\n#Shorts #SystemDesign #LoadBalancing #Hinglish #Backend #Coding #SoftwareEngineering #InterviewPrep",
+    "tags": ["SystemDesign", "LoadBalancing", "Shorts", "Hinglish", "SoftwareEngineering", "Backend", "InterviewPrep", "Java", "AWS", "NGINX"]
   },
   "instagram": {
-    "caption": "Chai stall se Load Balancing samjho! ☕\n\nEk hi Raju bhaiya vs 3 counter + ek smart manager = ZERO downtime! 🚀\n\nSave this Reel for your next System Design interview & comment: aapki favorite website kaunsi hai jo traffic spike par crash nahi hoti? 👇\n\nPart 2 (Rate Limiting - Token Bucket) aaj shaam 7 PM IST par!\n\n#SystemDesign #LoadBalancing #SoftwareEngineering #CodingReels #TechHinglish #BackendDeveloper #InterviewPrep #WebDevelopment #Programmers #TechIndia"
+    "caption": "Monday 9 AM aur Raju Chai Stall… Load Balancing ko zindagi bhar nahi bhuloge! ☕🚀\n\n1 counter = CRASH (503)\n3 counters + 1 smart manager + health checks = ZERO DOWNTIME!\n\nSave this Reel for your next System Design interview & comment karo: aapko kaunsa algorithm sabse smart laga — Round Robin, Weighted, ya Least Connections? 👇\n\n#SystemDesign #LoadBalancing #TechHinglish #SoftwareEngineering #CodingReels #BackendDeveloper #InterviewPrep #Programmers #TechIndia #WebDevelopment"
   },
-  "scenes": [
+  "beats": [
     {
-      "type": "hook_crowd",
-      "mood": "amber",
+      "image": "01.jpg",
+      "headline_top": "MONDAY SUBAH 9 BAJE",
+      "headline_big": "50 LOG. EK CHAI.",
+      "big_size": 92,
+      "accent": "amber",
       "sfx": "pop",
-      "eyebrow": "REAL LIFE HOOK ☕",
-      "headline": "Ek Chai Stall, 50 Log!",
-      "accent_word": "50 Log!",
-      "subline": "Socho subah 9 baje poora office aa jaaye...",
-      "vendor_emoji": "☕",
-      "vendor_tag": "SINGLE COUNTER",
-      "vendor_title": "Raju Chai Stall",
-      "callout": "BHAIYA 10 CHAI!!",
-      "crowd_label": "CUSTOMERS WAITING",
-      "max_count": 50,
-      "tts_text": "सुबह 9 बजे पूरा office एक ही चाय stall पर आ जाए, और सिर्फ एक भैया हों? भीड़ चिल्लाएगी, भैया दस चाय!",
-      "caption_text": "Subah 9 baje poora office ek chai stall par! Haal kya hoga?"
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": -12, "y_from": 0, "y_to": -14 },
+      "overlay": { "type": "counter", "from": 1, "to": 50, "suffix": " LOG", "label": "EK SAATH AAYE" },
+      "tts": "सोचो, सोमवार सुबह ठीक नौ बजे… पूरा IT पार्क एक ही राजू चाय स्टॉल पर टूट पड़े।",
+      "pause_after": 0.58
     },
     {
-      "type": "crash_demo",
-      "mood": "red",
+      "image": "01.jpg",
+      "headline_top": "AUR ANDAR SIRF",
+      "headline_big": "EK RAJU BHAIYA",
+      "big_size": 98,
+      "accent": "orange",
+      "camera": { "scale_from": 1.08, "scale_to": 1.15, "x_from": -12, "x_to": 8, "y_from": -14, "y_to": -28 },
+      "tts": "और अंदर चाय बनाने वाला सिर्फ एक… राजू भैया।",
+      "pause_after": 0.72
+    },
+    {
+      "image": "02.jpg",
+      "headline_top": "CHAOTIC ORDERS",
+      "headline_big": "POORA SYSTEM JAM",
+      "big_size": 92,
+      "accent": "orange",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 10, "y_from": 0, "y_to": -12 },
+      "overlay": {
+        "type": "sticky_notes",
+        "notes": [
+          { "x": 300, "y": 980, "text": "10 Adrak<br>Chai!", "rot": -7, "delay": 0.15, "bg": "#fff9e6" },
+          { "x": 760, "y": 1110, "text": "5 Bina<br>Cheeni!", "rot": 6, "delay": 0.85, "bg": "#fef3c7" },
+          { "x": 520, "y": 1330, "text": "Bhaiya jaldi<br>meeting hai!", "rot": -3, "delay": 1.65, "w": 390, "bg": "#fee2e2", "ink": "#991b1b" }
+        ]
+      },
+      "tts": "कोई चिल्लाए दस अदरक, कोई बिना चीनी, कोई कहे भैया जल्दी मीटिंग है! चाय उबलकर गिर रही है… और भैया का पसीना छूट रहा है।",
+      "pause_after": 0.68
+    },
+    {
+      "image": "03.jpg",
+      "headline_top": "INTERNET PAR BHI",
+      "headline_big": "BILKUL YAHI HOTA HAI",
+      "big_size": 84,
+      "accent": "red",
       "sfx": "alert",
-      "eyebrow": "THE PROBLEM",
-      "headline": "Single Server Crash Ho Jaata Hai!",
-      "accent_word": "Crash",
-      "subline": "CPU 100% • Latency spike • Error 503",
-      "server_name": "Single Backend Server",
-      "bottom_note": "Single Point of Failure = Poori App Band!",
-      "tts_text": "बिल्कुल यही server के साथ होता है। लाखों users आते ही CPU hundred percent, और app सीधा 503 error देकर crash!",
-      "caption_text": "Lakhon users aate hi CPU 100%, aur app 503 error dekar crash!"
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -20 },
+      "overlay_group": "burn",
+      "overlay": { "type": "gauge_503", "stamp_at": 3.4 },
+      "tts": "इंटरनेट पर भी बिल्कुल यही होता है। अगर एक अकेले सर्वर पर लाखों यूज़र्स आ जाएं… तो उसका CPU सौ प्रतिशत छू लेता है।",
+      "pause_after": 0.50
     },
     {
-      "type": "arch_flow",
-      "mood": "cyan",
+      "image": "03.jpg",
+      "headline_top": "SINGLE POINT OF FAILURE",
+      "headline_big": "503 CRASH",
+      "big_size": 118,
+      "accent": "red",
+      "camera": { "scale_from": 1.08, "scale_to": 1.14, "x_from": 0, "x_to": 0, "y_from": -20, "y_to": -34 },
+      "overlay_group": "burn",
+      "overlay": { "type": "gauge_503", "stamp_at": 0.2 },
+      "tts": "स्पीड ज़ीरो, धुआं-धुआं… और स्क्रीन पर सीधा Error 503. पूरी ऐप बंद!",
+      "pause_after": 0.80
+    },
+    {
+      "image": "04.jpg",
+      "headline_top": "RAJU BHAIYA KA",
+      "headline_big": "SMART SOLUTION",
+      "big_size": 100,
+      "accent": "amber",
       "sfx": "chime",
-      "eyebrow": "THE SOLUTION",
-      "headline": "Enter: Load Balancer!",
-      "accent_word": "Load Balancer!",
-      "subline": "Smart manager jo traffic ko barabar baant deta hai",
-      "hub_icon": "⚖️",
-      "hub_title": "Load<br>Balancer",
-      "hub_sub": "TRAFFIC COP",
-      "banner": "A → B → C: Smooth Distribution • Zero Bottleneck",
-      "dead_banner": "Server C DOWN? Auto-Skipped! Zero Downtime!",
-      "unhealthy_server_index": 2,
-      "unhealthy_at_sec": 3.0,
-      "servers": [
-        { "name": "Server A", "spec": "32% CPU" },
-        { "name": "Server B", "spec": "29% CPU" },
-        { "name": "Server C", "spec": "30% CPU" }
-      ],
-      "tts_text": "इसलिए बीच में लगता है Load Balancer। ये traffic बराबर बांटता है, और Server C crash हो तो उसे skip करके zero downtime देता है!",
-      "caption_text": "Load Balancer traffic baant-ta hai. Server C crash? Skip — Zero Downtime!"
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -16 },
+      "tts": "तो राजू भैया ने दिमाग लगाया। एक की जगह तीन काउंटर खोले… और आगे खड़ा कर दिया एक स्मार्ट मैनेजर।",
+      "pause_after": 0.55
     },
     {
-      "type": "compare_cards",
-      "mood": "emerald",
-      "sfx": "whoosh",
-      "eyebrow": "3 ALGORITHMS",
-      "headline": "Traffic Kaise Baanta Jaata Hai?",
-      "accent_word": "Kaise Baanta",
-      "subline": "Har workload ke liye sahi strategy",
-      "cards": [
-        {
-          "icon": "🔁",
-          "title": "Round Robin",
-          "badge": "SIMPLE",
-          "color": "#34d399",
-          "desc": "Sabko bari-bari ek ek request deta hai.",
-          "mini": "A → B → C → A → B → C"
-        },
-        {
-          "icon": "🏋️",
-          "title": "Weighted Round Robin",
-          "badge": "POWER-BASED",
-          "color": "#38bdf8",
-          "desc": "Tagde server ko zyada kaam, chhote ko kam.",
-          "mini": "Server A (2× CPU) → 2× traffic"
-        },
-        {
-          "icon": "📉",
-          "title": "Least Connections",
-          "badge": "SMARTEST",
-          "color": "#fbbf24",
-          "desc": "Jiske paas sabse kam active users, usko bhejo!",
-          "mini": "Best for WebSockets & live chat"
-        }
-      ],
-      "tts_text": "Round Robin बारी बारी बांटता है। Weighted powerful server को ज्यादा देता है। और Least Connections सबसे free server चुनता है।",
-      "caption_text": "Round Robin, Weighted, aur Least Connections — sabse free server ko!"
-    },
-    {
-      "type": "split_compare",
-      "mood": "violet",
-      "sfx": "whoosh",
-      "eyebrow": "L4 VS L7",
-      "headline": "Fast Ya Smart Routing?",
-      "accent_word": "Smart",
-      "subline": "Interview ka classic question!",
-      "left": {
-        "tag": "LAYER 4 • TCP/UDP",
-        "title": "Super Fast",
-        "icon": "⚡",
-        "color": "#38bdf8",
-        "points": ["Sirf IP & Port dekhta hai", "Zero deep packet inspection", "Ultra low latency"]
+      "image": "04.jpg",
+      "headline_top": "SYSTEM DESIGN MEIN",
+      "headline_big": "LOAD BALANCER",
+      "big_size": 102,
+      "accent": "cyan",
+      "camera": { "scale_from": 1.07, "scale_to": 1.13, "x_from": 0, "x_to": 0, "y_from": -16, "y_to": -28 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 930, "text": "TRAFFIC MANAGER", "bg": "#082f49ee", "border": "#22d3ee", "ink": "#e0f2fe", "delay": 0.1 },
+          { "x": 215, "y": 1350, "text": "COUNTER A", "bg": "#064e3bee", "border": "#34d399", "delay": 0.55, "size": 26 },
+          { "x": 540, "y": 1350, "text": "COUNTER B", "bg": "#064e3bee", "border": "#34d399", "delay": 0.85, "size": 26 },
+          { "x": 865, "y": 1350, "text": "COUNTER C", "bg": "#064e3bee", "border": "#34d399", "delay": 1.15, "size": 26 }
+        ]
       },
-      "right": {
-        "tag": "LAYER 7 • HTTP/HTTPS",
-        "title": "Super Smart",
-        "icon": "🧠",
-        "color": "#a78bfa",
-        "points": ["/api → API Servers", "/images → Media Servers", "Handles TLS & cookies"]
+      "tts": "सिस्टम डिज़ाइन में इसी स्मार्ट मैनेजर को कहते हैं… लोड बैलेंसर।",
+      "pause_after": 0.72
+    },
+    {
+      "image": "05.jpg",
+      "headline_top": "DEKHO KAISE",
+      "headline_big": "TRAFFIC BAANTA HAI",
+      "big_size": 94,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.04, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": 0 },
+      "overlay_group": "arch",
+      "overlay": { "type": "arch_flow", "show_failover": true, "dead_at": 6.2 },
+      "tts": "हर आने वाली रिक्वेस्ट पहले लोड बैलेंसर के पास आती है… और वो उसे सर्वर A, B और C में आराम से बांट देता है।",
+      "pause_after": 0.48
+    },
+    {
+      "image": "05.jpg",
+      "headline_top": "SERVER C CRASH?",
+      "headline_big": "ZERO DOWNTIME",
+      "big_size": 100,
+      "accent": "emerald",
+      "camera": { "scale_from": 1.04, "scale_to": 1.06, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": 0 },
+      "overlay_group": "arch",
+      "overlay": { "type": "arch_flow", "show_failover": true, "dead_at": 6.2 },
+      "tts": "और सबसे मस्त बात? अगर सर्वर C जल भी जाए… तो यूज़र को पता तक नहीं चलता। सारा ट्रैफिक चुपचाप A और B पर शिफ्ट हो जाता है।",
+      "pause_after": 0.70
+    },
+    {
+      "image": "06.jpg",
+      "headline_top": "ALGORITHM #1",
+      "headline_big": "ROUND ROBIN",
+      "big_size": 106,
+      "accent": "emerald",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -16 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 615, "text": "A  →  B  →  C  →  A  →  B  →  C", "bg": "#064e3bee", "border": "#34d399", "delay": 0.25, "size": 34 }
+        ]
       },
-      "bottom_note": "Raw speed chahiye? L4 • URL-based routing chahiye? L7!",
-      "tts_text": "Layer 4 IP और Port देखकर ultra fast है। Layer 7 URL पढ़कर smart routing करता है।",
-      "caption_text": "Layer 4: IP/Port se fast! Layer 7: URL padh kar smart routing!"
+      "tts": "अब सवाल है… मैनेजर भीड़ बांटता कैसे है? पहला तरीका है Round Robin। बारी-बारी सबको एक-एक कप। A, फिर B, फिर C… और फिर दोबारा A।",
+      "pause_after": 0.62
     },
     {
-      "type": "real_world",
-      "mood": "cyan",
-      "sfx": "chime",
-      "eyebrow": "REAL WORLD + INTERVIEW",
-      "headline": "Har Badi Company Use Karti Hai",
-      "accent_word": "Badi Company",
-      "subline": "Production battle-tested tech",
-      "brands": [
-        { "name": "AWS ALB", "role": "Cloud L7 LB", "icon": "☁️", "color": "#f59e0b" },
-        { "name": "NGINX", "role": "Reverse Proxy", "icon": "🟩", "color": "#10b981" },
-        { "name": "Cloudflare", "role": "Global Edge", "icon": "🛡️", "color": "#38bdf8" },
-        { "name": "HAProxy", "role": "High Throughput", "icon": "⚡", "color": "#a78bfa" }
-      ],
-      "takeaway_label": "INTERVIEW GOLD RULE",
-      "takeaway": "Long-lived connections (WebSockets)? Always prefer Least Connections over Round Robin!",
-      "takeaway_sub": "Active health checks se dead servers automatically remove ho jaate hain.",
-      "tts_text": "AWS, NGINX, Cloudflare सब इसे use करते हैं। WebSockets जैसे लंबे connections में हमेशा Least Connections बेस्ट है!",
-      "caption_text": "AWS, NGINX, Cloudflare! WebSockets mein Least Connections best hai!"
+      "image": "07.jpg",
+      "headline_top": "ALGORITHM #2",
+      "headline_big": "WEIGHTED ROUND ROBIN",
+      "big_size": 82,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 10, "y_from": 0, "y_to": -14 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 310, "y": 690, "text": "2× POWERFUL", "bg": "#78350fee", "border": "#fbbf24", "delay": 0.2, "size": 34 },
+          { "x": 790, "y": 1150, "text": "1× CHHOTE", "bg": "#1e3a8aee", "border": "#7dd3fc", "delay": 0.7, "size": 28 }
+        ]
+      },
+      "tts": "पर सोचो, एक भैया के पास बड़ा बॉयलर हो और बाकी के पास छोटी केतली! तो Weighted Round Robin भारी मशीन को दोगुना ऑर्डर देता है।",
+      "pause_after": 0.62
     },
     {
-      "type": "cta_card",
-      "mood": "emerald",
+      "image": "08.jpg",
+      "headline_top": "ALGORITHM #3",
+      "headline_big": "LEAST CONNECTIONS",
+      "big_size": 88,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": -10, "y_from": 0, "y_to": -16 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 220, "y": 675, "text": "12 WAIT", "bg": "#7f1d1dee", "border": "#ff4b45", "delay": 0.15, "size": 28 },
+          { "x": 540, "y": 675, "text": "5 WAIT", "bg": "#78350fee", "border": "#f59e0b", "delay": 0.45, "size": 28 },
+          { "x": 850, "y": 675, "text": "1 WAIT ✓", "bg": "#064e3bee", "border": "#34d399", "delay": 0.75, "size": 32 }
+        ]
+      },
+      "tts": "और तीसरा… सबसे स्मार्ट। एक लाइन जाम हो तो Least Connections सीधा सबसे खाली काउंटर पर भेज देता है!",
+      "pause_after": 0.65
+    },
+    {
+      "image": "09.jpg",
+      "headline_top": "BEHIND THE SCENES",
+      "headline_big": "HEALTH CHECKS",
+      "big_size": 104,
+      "accent": "emerald",
+      "sfx": "pop",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": -12, "y_from": 0, "y_to": -14 },
+      "tts": "हर सेकंड वो पूछता है… भाई ज़िंदा है ना? जो जवाब न दे, उसे लाइन से हटा देता है। यही है Health Check।",
+      "pause_after": 0.62
+    },
+    {
+      "image": "10.jpg",
+      "headline_top": "LAYER 4 • TCP / UDP",
+      "headline_big": "SUPER FAST GATE",
+      "big_size": 98,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.09, "x_from": 0, "x_to": -14, "y_from": 0, "y_to": -16 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 1350, "text": "SIRF IP & PORT DEKHTA HAI ⚡", "bg": "#082f49ee", "border": "#22d3ee", "delay": 0.35, "size": 30 }
+        ]
+      },
+      "tts": "अब Layer 4 बनाम Layer 7। Layer 4 सिर्फ IP और Port देखकर गोली की रफ्तार से आगे भेज देता है।",
+      "pause_after": 0.58
+    },
+    {
+      "image": "11.jpg",
+      "headline_top": "LAYER 7 • HTTP / HTTPS",
+      "headline_big": "SMART CONCIERGE",
+      "big_size": 96,
+      "accent": "violet",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 8, "y_from": 0, "y_to": -14 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 285, "y": 640, "text": "/api → KITCHEN", "bg": "#083344ee", "border": "#22d3ee", "delay": 0.25, "size": 28 },
+          { "x": 795, "y": 640, "text": "/images → STUDIO", "bg": "#451a03ee", "border": "#fbbf24", "delay": 0.85, "size": 28 }
+        ]
+      },
+      "tts": "Layer 7 पूरा URL पढ़कर, slash api को किचन और slash images को मीडिया सर्वर भेजता है!",
+      "pause_after": 0.68
+    },
+    {
+      "image": "12.jpg",
+      "headline_top": "REAL WORLD + TRAP",
+      "headline_big": "BIG TECH STACK",
+      "big_size": 100,
+      "accent": "amber",
       "sfx": "chime",
-      "eyebrow": "DAY 01 • TOPIC 1 DONE",
-      "headline": "Ab Load Balancing Clear!",
-      "accent_word": "Clear!",
-      "subline": "Save karo aur roz 2 concepts master karo",
-      "emoji": "🎯",
-      "card_title": "Day 01: Load Balancing",
-      "recap": ["Horizontal Scaling", "Health Checks", "Round Robin", "L4 vs L7"],
-      "cta_button": "SAVE & FOLLOW FOR DAY 01 PART 2",
-      "cta_note": "Comment: Aaj shaam 7 PM — Token Bucket Rate Limiter!",
-      "tts_text": "Concept clear हुआ? Save कर लो और शाम 7 बजे मिलते हैं Rate Limiting के साथ!",
-      "caption_text": "Clear hua? Save karo! Shaam 7 PM — Rate Limiting!"
+      "camera": { "scale_from": 1.0, "scale_to": 1.06, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -10 },
+      "overlay": {
+        "type": "polaroids",
+        "note_delay": 2.0,
+        "cards": [
+          { "x": 300, "y": 790, "title": "AWS ALB", "sub": "Cloud L7 Power", "rot": -5, "color": "#fbbf24", "delay": 0.1 },
+          { "x": 780, "y": 790, "title": "NGINX", "sub": "Reverse Proxy", "rot": 4, "color": "#34d399", "delay": 0.45 },
+          { "x": 300, "y": 1120, "title": "CLOUDFLARE", "sub": "Global Edge", "rot": 3, "color": "#38bdf8", "delay": 0.8 },
+          { "x": 780, "y": 1120, "title": "HAPROXY", "sub": "High Speed", "rot": -4, "color": "#c084fc", "delay": 1.15 }
+        ],
+        "note": "🎯 Interview Rule: WebSockets jaise lambe connections mein hamesha Least Connections jeetega!"
+      },
+      "tts": "AWS, NGINX, Cloudflare सब यही चलाते हैं। इंटरव्यू टिप… WebSockets में हमेशा Least Connections बेस्ट होता है!",
+      "pause_after": 0.68
+    },
+    {
+      "image": "13.jpg",
+      "headline_top": "AAJ KA LESSON",
+      "headline_big": "SAVE FOR INTERVIEWS",
+      "big_size": 86,
+      "accent": "amber",
+      "sfx": "chime",
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -10 },
+      "subtag": "Part 2 at 7 PM IST — Rate Limiting (Token Bucket)",
+      "tts": "अब राजू चाय स्टॉल शांत है और चाय गरम! सेव कर लो, और शाम सात बजे मिलते हैं Rate Limiting के साथ।",
+      "pause_after": 0.85
     }
   ]
 }

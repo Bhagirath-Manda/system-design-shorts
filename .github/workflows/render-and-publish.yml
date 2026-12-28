@@ -66,6 +66,9 @@ jobs:
 
       - name: Render 1080x1920 animated Short
         if: steps.detect.outputs.skip != 'true'
+        env:
+          GOOGLE_CLOUD_TTS_API_KEY: ${{ secrets.GOOGLE_CLOUD_TTS_API_KEY }}
+          CHIRP_VOICE: ${{ vars.CHIRP_VOICE || 'hi-IN-Chirp3-HD-Charon' }}
         run: |
           python engine/render.py --episode "episodes/${{ steps.detect.outputs.slug }}/episode.json" --out "output/${{ steps.detect.outputs.slug }}.mp4"
 
@@ -76,7 +79,7 @@ jobs:
           name: short-${{ steps.detect.outputs.slug }}
           path: |
             output/${{ steps.detect.outputs.slug }}.mp4
-            output/${{ steps.detect.outputs.slug }}_cover.png
+            output/*.png
           retention-days: 14
 
       - name: Upload to YouTube Shorts
