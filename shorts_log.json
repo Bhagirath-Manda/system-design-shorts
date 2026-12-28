@@ -5,14 +5,12 @@
     "topic_number": 1,
     "title": "Load Balancing",
     "duration_sec": 69.48,
-    "resolution": "1080x1920",
-    "file_size_mb": 9.69,
     "youtube": {
-      "status": "pending_credentials"
+      "status": "skipped"
     },
     "instagram": {
-      "status": "pending_credentials"
+      "status": "skipped"
     },
-    "updated_at": "2026-12-28T20:08:37Z"
+    "updated_at": "2026-12-28T20:21:39.067386+00:00"
   }
 ]
