@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -50,7 +52,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             SLUG="${{ github.event.inputs.episode_slug }}"
           else
-            CHANGED=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'episodes/*/episode.json' | head -n 1 || true)
+            CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD -- 'episodes/*/episode.json' | head -n 1 || true)
             if [ -z "$CHANGED" ]; then
               echo "No episode.json changed; skipping."
               echo "skip=true" >> "$GITHUB_OUTPUT"
