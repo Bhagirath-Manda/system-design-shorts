@@ -4,13 +4,15 @@
     "day": 1,
     "topic_number": 1,
     "title": "Load Balancing",
-    "duration_sec": 69.48,
+    "duration_sec": 133.29,
     "youtube": {
-      "status": "skipped"
+      "status": "pending_credentials",
+      "detail": "pending_credentials: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, or YOUTUBE_REFRESH_TOKEN missing"
     },
     "instagram": {
-      "status": "skipped"
+      "status": "pending_credentials",
+      "detail": "pending_credentials: INSTAGRAM_USER_ID or INSTAGRAM_ACCESS_TOKEN missing"
     },
-    "updated_at": "2026-12-28T20:21:39.067386+00:00"
+    "updated_at": "2026-12-28T21:53:46.796628+00:00"
   }
 ]

@@ -3,13 +3,16 @@
   "title": "Load Balancing",
   "day": 1,
   "topic_number": 1,
-  "voice": "hi-IN-MadhurNeural",
-  "duration_sec": 69.48,
+  "style": "doc_collage_v2",
+  "voice_engines": [
+    "edge-tts (hi-IN-MadhurNeural, +4%)"
+  ],
+  "duration_sec": 133.29,
+  "beats_count": 17,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
-  "file_size_mb": 10.61,
-  "output_video": "/home/runner/work/system-design-shorts/system-design-shorts/output/day-01-topic-1-load-balancing.mp4",
-  "cover_image": "/home/runner/work/system-design-shorts/system-design-shorts/output/day-01-topic-1-load-balancing_cover.png"
+  "file_size_mb": 42.19,
+  "output_video": "/home/runner/work/system-design-shorts/system-design-shorts/output/day-01-topic-1-load-balancing.mp4"
 }
