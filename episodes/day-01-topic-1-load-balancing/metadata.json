@@ -1,0 +1,15 @@
+{
+  "slug": "day-01-topic-1-load-balancing",
+  "title": "Load Balancing",
+  "day": 1,
+  "topic_number": 1,
+  "voice": "hi-IN-MadhurNeural",
+  "duration_sec": 69.48,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "file_size_mb": 9.69,
+  "output_video": "/home/antigravity/Bhagirath-Manda/system-design-shorts/output/day-01-topic-1-load-balancing.mp4",
+  "cover_image": "/home/antigravity/Bhagirath-Manda/system-design-shorts/output/day-01-topic-1-load-balancing_cover.png"
+}

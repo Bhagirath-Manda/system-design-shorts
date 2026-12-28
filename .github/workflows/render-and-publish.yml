@@ -1,0 +1,142 @@
+name: Render & Publish System Design Short
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "episodes/*/episode.json"
+  workflow_dispatch:
+    inputs:
+      episode_slug:
+        description: "Episode folder name inside episodes/ (e.g. day-01-topic-1-load-balancing)"
+        required: true
+        type: string
+      publish:
+        description: "Attempt upload to YouTube Shorts & Instagram Reels"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system packages (ffmpeg + fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-core fonts-noto-color-emoji
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium --with-deps
+
+      - name: Detect episode to render
+        id: detect
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SLUG="${{ github.event.inputs.episode_slug }}"
+          else
+            CHANGED=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'episodes/*/episode.json' | head -n 1 || true)
+            if [ -z "$CHANGED" ]; then
+              echo "No episode.json changed; skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            SLUG=$(basename "$(dirname "$CHANGED")")
+          fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "Selected episode: $SLUG"
+
+      - name: Render 1080x1920 animated Short
+        if: steps.detect.outputs.skip != 'true'
+        run: |
+          python engine/render.py --episode "episodes/${{ steps.detect.outputs.slug }}/episode.json" --out "output/${{ steps.detect.outputs.slug }}.mp4"
+
+      - name: Upload rendered MP4 as workflow artifact
+        if: steps.detect.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ steps.detect.outputs.slug }}
+          path: |
+            output/${{ steps.detect.outputs.slug }}.mp4
+            output/${{ steps.detect.outputs.slug }}_cover.png
+          retention-days: 14
+
+      - name: Upload to YouTube Shorts
+        if: steps.detect.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish == 'true')
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+        run: |
+          python engine/upload_youtube.py \
+            --video "output/${{ steps.detect.outputs.slug }}.mp4" \
+            --episode "episodes/${{ steps.detect.outputs.slug }}/episode.json" \
+            --result-out "output/yt_result.json"
+
+      - name: Upload to Instagram Reels
+        if: steps.detect.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python engine/upload_instagram.py \
+            --video "output/${{ steps.detect.outputs.slug }}.mp4" \
+            --episode "episodes/${{ steps.detect.outputs.slug }}/episode.json" \
+            --result-out "output/ig_result.json"
+
+      - name: Update shorts_log.json & commit metadata
+        if: steps.detect.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          slug = "${{ steps.detect.outputs.slug }}"
+          ep = json.loads(Path(f"episodes/{slug}/episode.json").read_text(encoding="utf-8"))
+          meta = json.loads(Path(f"episodes/{slug}/metadata.json").read_text(encoding="utf-8"))
+          yt = json.loads(Path("output/yt_result.json").read_text()) if Path("output/yt_result.json").exists() else {"status": "skipped"}
+          ig = json.loads(Path("output/ig_result.json").read_text()) if Path("output/ig_result.json").exists() else {"status": "skipped"}
+
+          log_path = Path("shorts_log.json")
+          entries = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
+          entries = [e for e in entries if e.get("slug") != slug]
+          entries.append({
+              "slug": slug,
+              "day": ep.get("day"),
+              "topic_number": ep.get("topic_number"),
+              "title": ep["title"],
+              "duration_sec": meta["duration_sec"],
+              "youtube": yt,
+              "instagram": ig,
+              "updated_at": datetime.now(timezone.utc).isoformat(),
+          })
+          log_path.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+          PY
+          git config user.name "Bhagi Rath Manda"
+          git config user.email "bhagirathmanda.csi@gmail.com"
+          git add shorts_log.json "episodes/${{ steps.detect.outputs.slug }}/metadata.json"
+          if ! git diff --cached --quiet; then
+            GIT_COMMITTER_NAME="Bhagi Rath Manda" GIT_COMMITTER_EMAIL="bhagirathmanda.csi@gmail.com" \
+              git commit --author="Bhagi Rath Manda <bhagirathmanda.csi@gmail.com>" \
+              -m "Log render/publish status for ${{ steps.detect.outputs.slug }}"
+            git push origin main
+          fi

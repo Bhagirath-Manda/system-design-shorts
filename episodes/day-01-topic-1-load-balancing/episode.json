@@ -1,0 +1,173 @@
+{
+  "slug": "day-01-topic-1-load-balancing",
+  "day": 1,
+  "topic_number": 1,
+  "title": "Load Balancing",
+  "series_label": "SYSTEM DESIGN • DAY 01",
+  "topic_badge": "LOAD BALANCING",
+  "footer": "SAVE FOR INTERVIEWS • PART 2 AT 7 PM IST",
+  "voice": "hi-IN-MadhurNeural",
+  "voice_rate": "+12%",
+  "youtube": {
+    "title": "Chai Stall Se Load Balancing Samjho! ☕ System Design Day 01 #Shorts",
+    "description": "Agar subah 9 baje poora office ek hi chai stall par aa jaaye toh kya hoga? Bilkul wahi hota hai ek akele server ke saath!\n\nIs animated Short mein samjho:\n- Load Balancer kya hota hai\n- Single Server kyun crash hota hai (503)\n- Health checks se Zero Downtime kaise milta hai\n- Round Robin vs Weighted vs Least Connections\n- Layer 4 vs Layer 7 Load Balancing\n\nFull notes & Java code: https://github.com/Bhagirath-Manda/System-design/tree/main/Day-01\n\n#Shorts #SystemDesign #Hinglish #Backend #Coding #SoftwareEngineering #LoadBalancing #InterviewPrep",
+    "tags": ["SystemDesign", "LoadBalancing", "Shorts", "Hinglish", "Backend", "Coding", "SoftwareEngineering", "InterviewPrep", "Java"]
+  },
+  "instagram": {
+    "caption": "Chai stall se Load Balancing samjho! ☕\n\nEk hi Raju bhaiya vs 3 counter + ek smart manager = ZERO downtime! 🚀\n\nSave this Reel for your next System Design interview & comment: aapki favorite website kaunsi hai jo traffic spike par crash nahi hoti? 👇\n\nPart 2 (Rate Limiting - Token Bucket) aaj shaam 7 PM IST par!\n\n#SystemDesign #LoadBalancing #SoftwareEngineering #CodingReels #TechHinglish #BackendDeveloper #InterviewPrep #WebDevelopment #Programmers #TechIndia"
+  },
+  "scenes": [
+    {
+      "type": "hook_crowd",
+      "mood": "amber",
+      "sfx": "pop",
+      "eyebrow": "REAL LIFE HOOK ☕",
+      "headline": "Ek Chai Stall, 50 Log!",
+      "accent_word": "50 Log!",
+      "subline": "Socho subah 9 baje poora office aa jaaye...",
+      "vendor_emoji": "☕",
+      "vendor_tag": "SINGLE COUNTER",
+      "vendor_title": "Raju Chai Stall",
+      "callout": "BHAIYA 10 CHAI!!",
+      "crowd_label": "CUSTOMERS WAITING",
+      "max_count": 50,
+      "tts_text": "सुबह 9 बजे पूरा office एक ही चाय stall पर आ जाए, और सिर्फ एक भैया हों? भीड़ चिल्लाएगी, भैया दस चाय!",
+      "caption_text": "Subah 9 baje poora office ek chai stall par! Haal kya hoga?"
+    },
+    {
+      "type": "crash_demo",
+      "mood": "red",
+      "sfx": "alert",
+      "eyebrow": "THE PROBLEM",
+      "headline": "Single Server Crash Ho Jaata Hai!",
+      "accent_word": "Crash",
+      "subline": "CPU 100% • Latency spike • Error 503",
+      "server_name": "Single Backend Server",
+      "bottom_note": "Single Point of Failure = Poori App Band!",
+      "tts_text": "बिल्कुल यही server के साथ होता है। लाखों users आते ही CPU hundred percent, और app सीधा 503 error देकर crash!",
+      "caption_text": "Lakhon users aate hi CPU 100%, aur app 503 error dekar crash!"
+    },
+    {
+      "type": "arch_flow",
+      "mood": "cyan",
+      "sfx": "chime",
+      "eyebrow": "THE SOLUTION",
+      "headline": "Enter: Load Balancer!",
+      "accent_word": "Load Balancer!",
+      "subline": "Smart manager jo traffic ko barabar baant deta hai",
+      "hub_icon": "⚖️",
+      "hub_title": "Load<br>Balancer",
+      "hub_sub": "TRAFFIC COP",
+      "banner": "A → B → C: Smooth Distribution • Zero Bottleneck",
+      "dead_banner": "Server C DOWN? Auto-Skipped! Zero Downtime!",
+      "unhealthy_server_index": 2,
+      "unhealthy_at_sec": 3.0,
+      "servers": [
+        { "name": "Server A", "spec": "32% CPU" },
+        { "name": "Server B", "spec": "29% CPU" },
+        { "name": "Server C", "spec": "30% CPU" }
+      ],
+      "tts_text": "इसलिए बीच में लगता है Load Balancer। ये traffic बराबर बांटता है, और Server C crash हो तो उसे skip करके zero downtime देता है!",
+      "caption_text": "Load Balancer traffic baant-ta hai. Server C crash? Skip — Zero Downtime!"
+    },
+    {
+      "type": "compare_cards",
+      "mood": "emerald",
+      "sfx": "whoosh",
+      "eyebrow": "3 ALGORITHMS",
+      "headline": "Traffic Kaise Baanta Jaata Hai?",
+      "accent_word": "Kaise Baanta",
+      "subline": "Har workload ke liye sahi strategy",
+      "cards": [
+        {
+          "icon": "🔁",
+          "title": "Round Robin",
+          "badge": "SIMPLE",
+          "color": "#34d399",
+          "desc": "Sabko bari-bari ek ek request deta hai.",
+          "mini": "A → B → C → A → B → C"
+        },
+        {
+          "icon": "🏋️",
+          "title": "Weighted Round Robin",
+          "badge": "POWER-BASED",
+          "color": "#38bdf8",
+          "desc": "Tagde server ko zyada kaam, chhote ko kam.",
+          "mini": "Server A (2× CPU) → 2× traffic"
+        },
+        {
+          "icon": "📉",
+          "title": "Least Connections",
+          "badge": "SMARTEST",
+          "color": "#fbbf24",
+          "desc": "Jiske paas sabse kam active users, usko bhejo!",
+          "mini": "Best for WebSockets & live chat"
+        }
+      ],
+      "tts_text": "Round Robin बारी बारी बांटता है। Weighted powerful server को ज्यादा देता है। और Least Connections सबसे free server चुनता है।",
+      "caption_text": "Round Robin, Weighted, aur Least Connections — sabse free server ko!"
+    },
+    {
+      "type": "split_compare",
+      "mood": "violet",
+      "sfx": "whoosh",
+      "eyebrow": "L4 VS L7",
+      "headline": "Fast Ya Smart Routing?",
+      "accent_word": "Smart",
+      "subline": "Interview ka classic question!",
+      "left": {
+        "tag": "LAYER 4 • TCP/UDP",
+        "title": "Super Fast",
+        "icon": "⚡",
+        "color": "#38bdf8",
+        "points": ["Sirf IP & Port dekhta hai", "Zero deep packet inspection", "Ultra low latency"]
+      },
+      "right": {
+        "tag": "LAYER 7 • HTTP/HTTPS",
+        "title": "Super Smart",
+        "icon": "🧠",
+        "color": "#a78bfa",
+        "points": ["/api → API Servers", "/images → Media Servers", "Handles TLS & cookies"]
+      },
+      "bottom_note": "Raw speed chahiye? L4 • URL-based routing chahiye? L7!",
+      "tts_text": "Layer 4 IP और Port देखकर ultra fast है। Layer 7 URL पढ़कर smart routing करता है।",
+      "caption_text": "Layer 4: IP/Port se fast! Layer 7: URL padh kar smart routing!"
+    },
+    {
+      "type": "real_world",
+      "mood": "cyan",
+      "sfx": "chime",
+      "eyebrow": "REAL WORLD + INTERVIEW",
+      "headline": "Har Badi Company Use Karti Hai",
+      "accent_word": "Badi Company",
+      "subline": "Production battle-tested tech",
+      "brands": [
+        { "name": "AWS ALB", "role": "Cloud L7 LB", "icon": "☁️", "color": "#f59e0b" },
+        { "name": "NGINX", "role": "Reverse Proxy", "icon": "🟩", "color": "#10b981" },
+        { "name": "Cloudflare", "role": "Global Edge", "icon": "🛡️", "color": "#38bdf8" },
+        { "name": "HAProxy", "role": "High Throughput", "icon": "⚡", "color": "#a78bfa" }
+      ],
+      "takeaway_label": "INTERVIEW GOLD RULE",
+      "takeaway": "Long-lived connections (WebSockets)? Always prefer Least Connections over Round Robin!",
+      "takeaway_sub": "Active health checks se dead servers automatically remove ho jaate hain.",
+      "tts_text": "AWS, NGINX, Cloudflare सब इसे use करते हैं। WebSockets जैसे लंबे connections में हमेशा Least Connections बेस्ट है!",
+      "caption_text": "AWS, NGINX, Cloudflare! WebSockets mein Least Connections best hai!"
+    },
+    {
+      "type": "cta_card",
+      "mood": "emerald",
+      "sfx": "chime",
+      "eyebrow": "DAY 01 • TOPIC 1 DONE",
+      "headline": "Ab Load Balancing Clear!",
+      "accent_word": "Clear!",
+      "subline": "Save karo aur roz 2 concepts master karo",
+      "emoji": "🎯",
+      "card_title": "Day 01: Load Balancing",
+      "recap": ["Horizontal Scaling", "Health Checks", "Round Robin", "L4 vs L7"],
+      "cta_button": "SAVE & FOLLOW FOR DAY 01 PART 2",
+      "cta_note": "Comment: Aaj shaam 7 PM — Token Bucket Rate Limiter!",
+      "tts_text": "Concept clear हुआ? Save कर लो और शाम 7 बजे मिलते हैं Rate Limiting के साथ!",
+      "caption_text": "Clear hua? Save karo! Shaam 7 PM — Rate Limiting!"
+    }
+  ]
+}
