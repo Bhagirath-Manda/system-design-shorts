@@ -1,0 +1,241 @@
+{
+  "slug": "day-01-topic-2-rate-limiting",
+  "day": 1,
+  "topic_number": 2,
+  "title": "Rate Limiting (Token Bucket)",
+  "series_mark": "SYSTEM DESIGN • DAY 01 PART 2",
+  "fps": 30,
+  "chirp_voice": "hi-IN-Chirp3-HD-Charon",
+  "chirp_rate": 0.96,
+  "edge_voice": "hi-IN-MadhurNeural",
+  "edge_rate": "+2%",
+  "youtube": {
+    "title": "Free Golgappa Se Rate Limiting Samjho! (Token Bucket) #Shorts",
+    "description": "Sunday shaam 6 baje Sharma ji ke free golgappa stall par agar ek hi banda 50 plate le jaaye… toh baaki sabka kya hoga? Bilkul wahi karte hain bots aur spam requests aapke backend server ke saath!\n\nIs 30fps animated Hinglish documentary Short mein samjho:\n- Rate Limiting kyun zaroori hai (DDoS, billing, fair usage)\n- Token Bucket Algorithm live demo (Alice burst vs Bob independent bucket + refill!)\n- Token Bucket vs Leaky Bucket\n- Fixed Window Double-Spike loophole vs Sliding Window\n- Distributed Rate Limiting (5 API Gateways + Redis + Lua)\n- Production HTTP 429 Headers (X-RateLimit-Limit, Remaining, Retry-After)\n- AWS, Stripe, Cloudflare, GitHub + Interview Gold Rule!\n\nFull notes & Java code: https://github.com/Bhagirath-Manda/System-design/tree/main/Day-01\n\n#Shorts #SystemDesign #RateLimiting #TokenBucket #Hinglish #Backend #Coding #InterviewPrep #Redis",
+    "tags": ["SystemDesign", "RateLimiting", "TokenBucket", "Shorts", "Hinglish", "Backend", "Coding", "SoftwareEngineering", "Redis", "InterviewPrep"]
+  },
+  "instagram": {
+    "caption": "Free Golgappa Stall se Rate Limiting (Token Bucket) samjho! 🌶️🪙\n\nBina bouncer ke ek hi lalchi banda poora matka khatam kar dega — aur bina Rate Limiter ke ek bot aapka server!\n\nSave this Reel for your System Design interviews & comment karo: agla Day 02 topic kaunsa dekhna hai? 👇\n\n#SystemDesign #RateLimiting #TokenBucket #SoftwareEngineering #TechHinglish #BackendDeveloper #InterviewPrep #Redis #CodingReels #TechIndia"
+  },
+  "beats": [
+    {
+      "image": "01.jpg",
+      "transition": "crossfade",
+      "headline_top": "SUNDAY SHAAM 6 BAJE",
+      "headline_big": "FREE GOLGAPPA STALL",
+      "big_size": 88,
+      "accent": "amber",
+      "sfx": "pop",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": -12, "y_from": 0, "y_to": -14 },
+      "overlay": { "type": "counter", "from": 1, "to": 50, "suffix": " PLATES", "label": "EK HI BANDA" },
+      "tts": "सोचो… रविवार शाम छह बजे, शर्मा जी ने फ्री गोलगप्पे बांटने का ऐलान किया।",
+      "pause_after": 0.52
+    },
+    {
+      "image": "01.jpg",
+      "transition": "crossfade",
+      "headline_top": "AUR LINE TOD KAR",
+      "headline_big": "EK HI LALCHI BANDA",
+      "big_size": 88,
+      "accent": "orange",
+      "camera": { "scale_from": 1.08, "scale_to": 1.15, "x_from": -12, "x_to": 10, "y_from": -14, "y_to": -28 },
+      "tts": "तभी सबसे आगे एक बंदा बीस प्लेटें रखकर बोला… भैया, पहले मेरी पचास लगा दो!",
+      "pause_after": 0.72
+    },
+    {
+      "image": "02.jpg",
+      "transition": "zoom_dissolve",
+      "headline_top": "RESULT?",
+      "headline_big": "PURA MATKA KHALI",
+      "big_size": 94,
+      "accent": "orange",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 12, "y_from": 0, "y_to": -12 },
+      "overlay": {
+        "type": "sticky_notes",
+        "notes": [
+          { "x": 285, "y": 960, "text": "Pani khatam!", "rot": -7, "delay": 0.15, "bg": "#fef3c7" },
+          { "x": 790, "y": 1160, "text": "Hum line mein<br>kyun khade hain?!", "rot": 6, "delay": 0.85, "w": 360, "bg": "#fee2e2", "ink": "#991b1b" }
+        ]
+      },
+      "tts": "तीखा पानी उछल रहा है, पूरियां बिखर गईं… और लाइन में खड़े बाकी लोग बस देखते रह गए!",
+      "pause_after": 0.68
+    },
+    {
+      "image": "03.jpg",
+      "transition": "slide_left",
+      "headline_top": "INTERNET PAR BHI",
+      "headline_big": "BOTS YAHI KARTE HAIN",
+      "big_size": 84,
+      "accent": "red",
+      "sfx": "alert",
+      "camera": { "scale_from": 1.0, "scale_to": 1.09, "x_from": 0, "x_to": -10, "y_from": 0, "y_to": -18 },
+      "tts": "इंटरनेट पर भी यही होता है। एक अकेला बॉट या गलत स्क्रिप्ट… एक सेकंड में हज़ारों रिक्वेस्ट मारकर सर्वर और बिल, दोनों उड़ा देता है।",
+      "pause_after": 0.74
+    },
+    {
+      "image": "04.jpg",
+      "transition": "wipe_paper",
+      "headline_top": "SHARMA JI NE LAGAYA",
+      "headline_big": "SMART BOUNCER",
+      "big_size": 100,
+      "accent": "amber",
+      "sfx": "chime",
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -16 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 650, "text": "RATE LIMITER = FAIR RULES FOR ALL", "bg": "#451a03ee", "border": "#fbbf24", "delay": 0.45, "size": 30 }
+        ]
+      },
+      "tts": "तो शर्मा जी ने गेट पर खड़ा किया एक स्मार्ट बाउंसर… जो हर इंसान को सिर्फ तीन गोल्डन टोकन देता है। सिस्टम डिज़ाइन में यही है… Rate Limiter!",
+      "pause_after": 0.76
+    },
+    {
+      "image": "05.jpg",
+      "transition": "zoom_dissolve",
+      "headline_top": "LIVE SIMULATION",
+      "headline_big": "TOKEN BUCKET",
+      "big_size": 104,
+      "accent": "cyan",
+      "sfx": "riser",
+      "camera": { "scale_from": 1.0, "scale_to": 1.03, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": 0 },
+      "overlay_group": "tb",
+      "overlay": { "type": "token_bucket" },
+      "tts": "देखो Token Bucket कैसे काम करता है। मान लो बकेट में तीन टोकन आते हैं, और हर सेकंड दो नए टोकन गिरते हैं।",
+      "pause_after": 0.46
+    },
+    {
+      "image": "05.jpg",
+      "transition": "crossfade",
+      "headline_top": "ALICE KA BURST",
+      "headline_big": "3 OK • 2 BLOCKED",
+      "big_size": 96,
+      "accent": "red",
+      "camera": { "scale_from": 1.03, "scale_to": 1.05, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": 0 },
+      "overlay_group": "tb",
+      "overlay": { "type": "token_bucket" },
+      "tts": "Alice ने एक साथ पांच रिक्वेस्ट भेजीं… पहली तीन को टोकन मिल गया, पर चौथी और पांचवीं? सीधा 429 ब्लॉक!",
+      "pause_after": 0.56
+    },
+    {
+      "image": "05.jpg",
+      "transition": "crossfade",
+      "headline_top": "HAR USER KA APNA BUCKET",
+      "headline_big": "BOB IS SAFE",
+      "big_size": 100,
+      "accent": "emerald",
+      "camera": { "scale_from": 1.05, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": 0 },
+      "overlay_group": "tb",
+      "overlay": { "type": "token_bucket" },
+      "tts": "पर Bob का अपना अलग बकेट है, तो उसे आराम से एंट्री मिलती है। और एक सेकंड बाद… जैसे ही Alice का बकेट रिफिल होता है, वो फिर से पास!",
+      "pause_after": 0.72
+    },
+    {
+      "image": "06.jpg",
+      "transition": "slide_up",
+      "headline_top": "TOKEN VS LEAKY",
+      "headline_big": "BURST YA STEADY?",
+      "big_size": 92,
+      "accent": "emerald",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -14 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 300, "y": 670, "text": "TOKEN BUCKET ✓", "bg": "#78350fee", "border": "#fbbf24", "delay": 0.15, "size": 28 },
+          { "x": 300, "y": 745, "text": "BURST FRIENDLY", "bg": "#064e3bee", "border": "#34d399", "delay": 0.45, "size": 22 },
+          { "x": 790, "y": 670, "text": "LEAKY BUCKET", "bg": "#1e3a8aee", "border": "#38bdf8", "delay": 0.75, "size": 28 },
+          { "x": 790, "y": 745, "text": "FIXED DRIP RATE", "bg": "#0f172aee", "border": "#7dd3fc", "delay": 1.05, "size": 22 }
+        ]
+      },
+      "tts": "Leaky Bucket हर रिक्वेस्ट को एक-एक बूंद की तरह फिक्स्ड स्पीड में निकालता है। जबकि Token Bucket छोटे अचानक बर्स्ट को स्मार्ट तरीके से संभाल लेता है!",
+      "pause_after": 0.68
+    },
+    {
+      "image": "07.jpg",
+      "transition": "zoom_dissolve",
+      "headline_top": "INTERVIEW TRAP",
+      "headline_big": "FIXED WINDOW SPIKE",
+      "big_size": 88,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "camera": { "scale_from": 1.0, "scale_to": 1.08, "x_from": 0, "x_to": -10, "y_from": 0, "y_to": -14 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 635, "text": "12:59 + 1:01 = 2× TRAFFIC SPIKE!", "bg": "#7f1d1dee", "border": "#ff4b45", "delay": 0.4, "size": 29 }
+        ]
+      },
+      "tts": "और Fixed Window का चक्कर? बारह उनसठ और एक बजकर एक पर… बाउंड्री पर डबल ट्रैफिक घुस जाता है! Sliding Window इसे पूरी तरह रोकता है।",
+      "pause_after": 0.68
+    },
+    {
+      "image": "08.jpg",
+      "transition": "wipe_paper",
+      "headline_top": "5 API GATEWAYS?",
+      "headline_big": "USE REDIS + LUA",
+      "big_size": 98,
+      "accent": "emerald",
+      "sfx": "chime",
+      "camera": { "scale_from": 1.0, "scale_to": 1.09, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -16 },
+      "overlay": {
+        "type": "tags",
+        "tags": [
+          { "x": 540, "y": 635, "text": "5 GATEWAYS → 1 SHARED REDIS COUNTER", "bg": "#064e3bee", "border": "#34d399", "delay": 0.35, "size": 27 }
+        ]
+      },
+      "tts": "पर अगर आपके पास पांच API गेटवे हों तो? अलग-अलग गिनती की, तो यूज़र पांच गुना लिमिट खा जाएगा! इसलिए सभी गेटवे एक ही Redis और atomic Lua script से गिनती करते हैं।",
+      "pause_after": 0.72
+    },
+    {
+      "image": "09.jpg",
+      "transition": "slide_left",
+      "headline_top": "LIMIT CROSS HUI?",
+      "headline_big": "HTTP 429 STAMP",
+      "big_size": 98,
+      "accent": "red",
+      "sfx": "stamp",
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -12 },
+      "overlay": { "type": "headers_429" },
+      "tts": "जैसे ही टोकन खत्म… सर्वर प्यार से HTTP 429 लौटाता है, और Retry-After हेडर में बता देता है… भाई, कितने सेकंड बाद आना है।",
+      "pause_after": 0.68
+    },
+    {
+      "image": "10.jpg",
+      "transition": "zoom_dissolve",
+      "headline_top": "REAL WORLD STACK",
+      "headline_big": "WHO USES THIS?",
+      "big_size": 98,
+      "accent": "amber",
+      "sfx": "chime",
+      "camera": { "scale_from": 1.0, "scale_to": 1.06, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -10 },
+      "overlay": {
+        "type": "polaroids",
+        "note_delay": 1.9,
+        "cards": [
+          { "x": 300, "y": 790, "title": "AWS", "sub": "API Gateway", "rot": -5, "color": "#fbbf24", "delay": 0.1 },
+          { "x": 780, "y": 790, "title": "STRIPE", "sub": "Token Bucket", "rot": 4, "color": "#c084fc", "delay": 0.4 },
+          { "x": 300, "y": 1120, "title": "CLOUDFLARE", "sub": "DDoS Shield", "rot": 3, "color": "#38bdf8", "delay": 0.7 },
+          { "x": 780, "y": 1120, "title": "GITHUB", "sub": "API Quotas", "rot": -4, "color": "#34d399", "delay": 1.0 }
+        ],
+        "note": "🎯 Interview Rule: Multiple gateways? Share Token Bucket state in Redis with atomic Lua scripts!"
+      },
+      "tts": "AWS, Stripe, Cloudflare और GitHub… सब यही Token Bucket चलाते हैं, क्योंकि इसकी मेमोरी सिर्फ O of 1 है!",
+      "pause_after": 0.70
+    },
+    {
+      "image": "11.jpg",
+      "transition": "crossfade",
+      "headline_top": "DAY 01 COMPLETE",
+      "headline_big": "SAVE FOR INTERVIEWS",
+      "big_size": 84,
+      "accent": "amber",
+      "sfx": "chime",
+      "camera": { "scale_from": 1.0, "scale_to": 1.07, "x_from": 0, "x_to": 0, "y_from": 0, "y_to": -10 },
+      "subtag": "Comment your favorite topic for Day 02! 🚀",
+      "tts": "अब गोलगप्पे सबको मिल रहे हैं… और सर्वर भी चैन की सांस ले रहा है! इस वीडियो को सेव कर लो, और कमेंट में बताओ… अगला कॉन्सेप्ट कौन सा समझना है?",
+      "pause_after": 0.90
+    }
+  ]
+}

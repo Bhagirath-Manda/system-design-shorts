@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, initial-scale=1.0" />
-<title>Editorial Documentary Shorts Stage</title>
+<title>Editorial Documentary Shorts Stage v3</title>
 <style>
   @font-face {
     font-family: 'AntonDoc';
@@ -43,19 +43,18 @@
     background: #0a0908;
   }
 
-  /* Full-bleed artwork layers (current + previous for silky crossfade) */
+  /* Full-bleed artwork layers for silky 30fps multi-style transitions */
   .bg-layer {
     position: absolute;
-    inset: -20px;
-    width: 1120px;
-    height: 1960px;
+    inset: -32px;
+    width: 1144px;
+    height: 1984px;
     background-size: cover;
     background-position: center center;
     transform-origin: center center;
-    will-change: transform, opacity;
+    will-change: transform, opacity, clip-path, filter;
   }
 
-  /* Subtle top scrim so upper-left editorial headline pops on every backdrop */
   .top-scrim {
     position: absolute;
     top: 0;
@@ -75,7 +74,17 @@
     z-index: 7;
   }
 
-  /* Signature folded-paper vertical crease + binder holes (tactile editorial collage look) */
+  /* Subtle transition flash glow during dramatic cuts */
+  #cutFlash {
+    position: absolute;
+    inset: 0;
+    background: #fff5df;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 26;
+  }
+
+  /* Signature folded-paper vertical crease + binder holes */
   .paper-crease {
     position: absolute;
     top: 0;
@@ -116,7 +125,6 @@
     opacity: 0.56;
   }
 
-  /* Micro progress hairline at very top edge */
   .progress-line {
     position: absolute;
     top: 0;
@@ -132,7 +140,7 @@
     background: linear-gradient(90deg, #ff9d3b, #ff5e2b);
   }
 
-  /* Signature @meanwhilemayank Upper-Left Condensed Editorial Headline */
+  /* Upper-left condensed editorial headline with smooth in/out choreography */
   .headline-wrap {
     position: absolute;
     top: 196px;
@@ -154,7 +162,7 @@
 
   .hl-big {
     font-family: 'AntonDoc', 'OswaldDoc', Impact, sans-serif;
-    font-size: 108px;
+    font-size: 104px;
     line-height: 0.98;
     letter-spacing: 0.015em;
     text-transform: uppercase;
@@ -173,13 +181,12 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     color: #fff7e8;
-    background: rgba(12, 10, 8, 0.56);
+    background: rgba(12, 10, 8, 0.58);
     padding: 6px 18px;
     border-left: 5px solid #ff9d3b;
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
   }
 
-  /* Dynamic Diegetic Overlays Layer */
   #overlayLayer {
     position: absolute;
     inset: 0;
@@ -187,7 +194,6 @@
     pointer-events: none;
   }
 
-  /* Paper Sticky Note */
   .sticky-note {
     position: absolute;
     background: #fffdf5;
@@ -213,7 +219,6 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.16);
   }
 
-  /* Crisp Editorial Floating Tag */
   .ed-tag {
     position: absolute;
     padding: 10px 22px;
@@ -226,7 +231,6 @@
     box-shadow: 0 12px 26px rgba(0,0,0,0.55);
   }
 
-  /* Tiny subtle brand mark in bottom safe zone (above YT/IG chrome) */
   .series-mark {
     position: absolute;
     bottom: 246px;
@@ -246,6 +250,8 @@
     border-radius: 50%;
     pointer-events: none;
   }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
 </style>
 </head>
 <body>
@@ -258,6 +264,7 @@
   <div class="vignette"></div>
 
   <div id="overlayLayer"></div>
+  <div id="cutFlash"></div>
 
   <div class="headline-wrap">
     <div id="hlTop" class="hl-top"></div>
@@ -291,7 +298,6 @@ const SOLID = {
   cyan: '#22d3ee', emerald: '#34d399', violet: '#c084fc', cream: '#fff6de',
 };
 
-// Populate subtle left-edge notebook binder holes
 (function initHoles() {
   const wrap = document.getElementById('holes');
   for (let i = 0; i < 11; i++) {
@@ -305,54 +311,47 @@ const SOLID = {
 function clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); }
 function lerp(a, b, t) { return a + (b - a) * t; }
 function easeOutCubic(t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); }
+function easeOutExpo(t) { t = clamp(t); return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+function easeInOutSine(t) { t = clamp(t); return -(Math.cos(Math.PI * t) - 1) / 2; }
+function easeInOutQuint(t) { t = clamp(t); return t < 0.5 ? 16*t*t*t*t*t : 1 - Math.pow(-2*t+2, 5)/2; }
 function easeOutBack(t) {
   t = clamp(t);
   const c1 = 1.70158, c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 }
-function easeInOut(t) { t = clamp(t); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
 
 window.loadEpisodeData = function(payload) {
   DATA = payload;
   BASE_IMG_URL = payload.images_base_url || '';
-  document.getElementById('seriesMark').textContent = payload.series_mark || 'SYSTEM DESIGN • EP 01';
+  document.getElementById('seriesMark').textContent = payload.series_mark || 'SYSTEM DESIGN • DAY 01';
 };
 
-/* ---------- Subtle floating warm motes/embers ---------- */
-function renderAmbient(t, color, count = 16) {
+function renderAmbient(t, color, count = 14) {
   let html = '';
   for (let i = 0; i < count; i++) {
     const seed = i * 73.13;
     const x = ((seed * 17.3 + Math.sin(t * 0.45 + seed) * 34) % 1040 + 1040) % 1040 + 20;
-    const speed = 26 + (i % 5) * 14;
+    const speed = 22 + (i % 5) * 12;
     const y = (1920 - ((t * speed + seed * 19) % 1920));
-    const size = 3 + (i % 4) * 2.2;
-    const alpha = 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.8 + seed));
-    html += `<div class="dust-mote" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${size}px;height:${size}px;background:${color};opacity:${alpha.toFixed(2)};box-shadow:0 0 ${size*2.8}px ${color};"></div>`;
+    const size = 3 + (i % 4) * 2.0;
+    const alpha = 0.12 + 0.20 * (0.5 + 0.5 * Math.sin(t * 1.7 + seed));
+    html += `<div class="dust-mote" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${size}px;height:${size}px;background:${color};opacity:${alpha.toFixed(2)};box-shadow:0 0 ${size*2.6}px ${color};"></div>`;
   }
   return html;
 }
 
-/* ---------- Diegetic Overlay Renderers ---------- */
+/* ==================== DIEGETIC OVERLAYS ==================== */
 
-function overlayStickyNotes(ov, bt, dur) {
-  const notes = ov.notes || [];
-  return notes.map((n, idx) => {
-    const delay = n.delay ?? idx * 0.65;
-    const p = easeOutBack(clamp((bt - delay) / 0.45));
+function overlayStickyNotes(ov, bt) {
+  return (ov.notes || []).map((n, idx) => {
+    const p = easeOutBack(clamp((bt - (n.delay ?? idx * 0.6)) / 0.48));
     if (p <= 0.01) return '';
-    const bg = n.bg || '#fffdf5';
-    const ink = n.ink || '#1d1914';
-    const rot = n.rot ?? (idx % 2 === 0 ? -4 : 4);
-    return `
-      <div class="sticky-note" style="
-        left:${n.x}px; top:${n.y}px;
-        width:${n.w || 330}px;
-        background:${bg}; color:${ink};
-        font-size:${n.size || 46}px;
-        transform:translate(-50%,-50%) rotate(${rot}deg) scale(${p});
-        opacity:${clamp(p)};
-      ">${n.text}</div>`;
+    return `<div class="sticky-note" style="
+      left:${n.x}px; top:${n.y}px; width:${n.w || 330}px;
+      background:${n.bg || '#fffdf5'}; color:${n.ink || '#1d1914'};
+      font-size:${n.size || 46}px;
+      transform:translate(-50%,-50%) rotate(${n.rot ?? (idx % 2 === 0 ? -4 : 4)}deg) scale(${p});
+      opacity:${clamp(p)};">${n.text}</div>`;
   }).join('');
 }
 
@@ -361,37 +360,32 @@ function overlayGauge503(ov, bt, dur) {
   const val = Math.round(lerp(24, 100, easeOutCubic(prog)));
   const angle = lerp(-125, 125, val / 100);
   const stampP = bt > (ov.stamp_at ?? 1.8) ? easeOutBack(clamp((bt - (ov.stamp_at ?? 1.8)) / 0.35)) : 0;
-  const cx = 140, cy = 140;
-
   return `
-    <!-- Vintage Brass Dial Gauge -->
-    <div style="position:absolute;left:70px;top:630px;width:280px;height:280px;
-      border-radius:50%;background:radial-gradient(circle,#fffdf4 0%,#efe3c2 78%,#d1ba83 100%);
+    <div style="position:absolute;left:70px;top:630px;width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle,#fffdf4 0%,#efe3c2 78%,#d1ba83 100%);
       border:12px solid #8a6a32;box-shadow:0 24px 44px rgba(0,0,0,0.68), inset 0 4px 12px rgba(0,0,0,0.35);
       transform:scale(${easeOutBack(clamp(bt/0.45))});">
       <svg width="256" height="256" viewBox="0 0 280 280">
         <path d="M 48 205 A 110 110 0 0 1 118 32" stroke="#10b981" stroke-width="18" fill="none" stroke-linecap="round"/>
         <path d="M 122 31 A 110 110 0 0 1 200 54" stroke="#f59e0b" stroke-width="18" fill="none" stroke-linecap="round"/>
         <path d="M 205 58 A 110 110 0 0 1 232 205" stroke="#dc2626" stroke-width="18" fill="none" stroke-linecap="round"/>
-        <g transform="translate(${cx},${cy}) rotate(${angle})">
+        <g transform="translate(140,140) rotate(${angle})">
           <polygon points="-7,16 7,16 0,-96" fill="#1e1b18"/>
           <circle cx="0" cy="0" r="14" fill="#8a6a32" stroke="#1e1b18" stroke-width="4"/>
         </g>
         <text x="140" y="218" text-anchor="middle" font-family="AntonDoc, sans-serif" font-size="42" fill="${val > 80 ? '#dc2626' : '#1e1b18'}">${val}% CPU</text>
       </svg>
     </div>
-
     ${stampP > 0 ? `
     <div style="position:absolute;right:78px;top:675px;transform:rotate(9deg) scale(${stampP});
-      border:8px solid #ff3b30;border-radius:16px;padding:14px 30px;background:rgba(40,6,6,0.88);
+      border:8px solid #ff3b30;border-radius:16px;padding:14px 30px;background:rgba(40,6,6,0.9);
       box-shadow:0 0 50px rgba(255,59,48,0.65);text-align:center;">
-      <div style="font-family:'AntonDoc',sans-serif;font-size:84px;line-height:0.95;color:#ff4b45;letter-spacing:0.04em;">503</div>
+      <div style="font-family:'AntonDoc',sans-serif;font-size:84px;line-height:0.95;color:#ff4b45;">503</div>
       <div style="font-family:'OswaldDoc',sans-serif;font-size:28px;font-weight:700;color:#fff;letter-spacing:0.12em;">SERVER DOWN</div>
-    </div>` : ''}
-  `;
+    </div>` : ''}`;
 }
 
-function overlayArchFlow(ov, bt, dur) {
+function overlayArchFlow(ov, bt) {
   const deadTrigger = ov.dead_at ?? 3.8;
   const isDead = ov.show_failover && bt >= deadTrigger;
   const clientYs = [720, 910, 1100];
@@ -399,17 +393,12 @@ function overlayArchFlow(ov, bt, dur) {
   const srvX = 885;
   const srvYs = [700, 910, 1120];
   const servers = ov.servers || ['SERVER A', 'SERVER B', 'SERVER C'];
-
   let pipes = '';
-  clientYs.forEach(cy => {
-    pipes += `<path d="M 192 ${cy} C 295 ${cy}, 320 ${lbY}, ${lbX - 108} ${lbY}" stroke="rgba(142,243,255,0.48)" stroke-width="5" fill="none"/>`;
-  });
+  clientYs.forEach(cy => { pipes += `<path d="M 192 ${cy} C 295 ${cy}, 320 ${lbY}, ${lbX - 108} ${lbY}" stroke="rgba(142,243,255,0.48)" stroke-width="5" fill="none"/>`; });
   srvYs.forEach((sy, i) => {
     const dead = isDead && i === 2;
     pipes += `<path d="M ${lbX + 108} ${lbY} C 645 ${lbY}, 660 ${sy}, ${srvX - 142} ${sy}" stroke="${dead ? 'rgba(255,75,69,0.72)' : 'rgba(52,211,153,0.72)'}" stroke-width="5" ${dead ? 'stroke-dasharray="14 12"' : ''} fill="none"/>`;
   });
-
-  // Continuous glowing packet stream
   let packets = '';
   const spawn = 0.34, travel = 1.8;
   const latest = Math.floor(bt / spawn);
@@ -423,151 +412,221 @@ function overlayArchFlow(ov, bt, dur) {
     let si = p % 3;
     if (ov.show_failover && (isDead || birth >= deadTrigger - 0.35) && si === 2) si = p % 2;
     let x, y, col;
-    if (frac < 0.46) {
-      const f = easeInOut(frac / 0.46);
-      x = lerp(192, lbX - 10, f);
-      y = lerp(clientYs[ci], lbY, f);
-      col = '#7dd3fc';
-    } else {
-      const f = easeInOut((frac - 0.46) / 0.54);
-      x = lerp(lbX + 10, srvX - 142, f);
-      y = lerp(lbY, srvYs[si], f);
-      col = '#34d399';
-    }
-    packets += `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%);
-      width:22px;height:22px;border-radius:50%;background:${col};border:3px solid #fff;
-      box-shadow:0 0 22px ${col}, 0 0 42px ${col}cc;z-index:4;"></div>`;
+    if (frac < 0.46) { const f = easeInOutSine(frac / 0.46); x = lerp(192, lbX - 10, f); y = lerp(clientYs[ci], lbY, f); col = '#7dd3fc'; }
+    else { const f = easeInOutSine((frac - 0.46) / 0.54); x = lerp(lbX + 10, srvX - 142, f); y = lerp(lbY, srvYs[si], f); col = '#34d399'; }
+    packets += `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:${col};border:3px solid #fff;box-shadow:0 0 22px ${col};z-index:4;"></div>`;
   }
-
   const hits = Math.max(1, Math.floor(bt * 2.4));
-  const counts = [
-    Math.floor((hits + (isDead ? 2 : 0)) / (isDead ? 2 : 3)),
-    Math.floor((hits + 1) / (isDead ? 2 : 3)),
-    isDead ? Math.min(3, Math.floor(deadTrigger * 0.6)) : Math.floor(hits / 3),
-  ];
-
-  const pulse = 1 + Math.sin(bt * 5.2) * 0.03;
-
+  const counts = [Math.floor((hits + (isDead ? 2 : 0)) / (isDead ? 2 : 3)), Math.floor((hits + 1) / (isDead ? 2 : 3)), isDead ? Math.min(3, Math.floor(deadTrigger * 0.6)) : Math.floor(hits / 3)];
   return `
     <svg width="1080" height="1920" style="position:absolute;inset:0;z-index:2;">${pipes}</svg>
     ${packets}
-
-    ${clientYs.map((cy, i) => `
-      <div style="position:absolute;left:58px;top:${cy-52}px;width:136px;height:104px;border-radius:16px;z-index:10;
-        background:rgba(10,28,38,0.94);border:2.5px solid rgba(142,243,255,0.65);
-        display:flex;flex-direction:column;align-items:center;justify-content:center;
-        box-shadow:0 16px 32px rgba(0,0,0,0.5);">
-        <span style="font-size:38px;">${['📱','💻','🌐'][i]}</span>
-        <span style="font-family:'OswaldDoc',sans-serif;font-size:20px;color:#8ef3ff;letter-spacing:0.06em;margin-top:4px;">USER ${i+1}</span>
-      </div>`).join('')}
-
-    <!-- Central Load Balancer Hub -->
-    <div style="position:absolute;left:${lbX-112}px;top:${lbY-118}px;width:224px;height:236px;border-radius:30px;z-index:12;
-      transform:scale(${easeOutBack(clamp(bt/0.42)) * pulse});
-      background:linear-gradient(160deg,#0f2f3d 0%,#081924 100%);
-      border:4px solid #22d3ee;box-shadow:0 0 60px rgba(34,211,238,0.45), 0 24px 44px rgba(0,0,0,0.65);
-      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-      <div style="font-size:64px;line-height:1;">⚖️</div>
-      <div style="font-family:'AntonDoc',sans-serif;font-size:34px;color:#fff;margin-top:12px;letter-spacing:0.03em;line-height:1.05;">LOAD<br>BALANCER</div>
-    </div>
-
-    ${srvYs.map((sy, i) => {
-      const dead = isDead && i === 2;
-      return `
-      <div style="position:absolute;left:${srvX-142}px;top:${sy-68}px;width:284px;height:136px;border-radius:18px;z-index:10;
-        background:${dead ? 'rgba(64,12,12,0.94)' : 'rgba(10,34,30,0.94)'};
-        border:3px solid ${dead ? '#ff4b45' : '#34d399'};
-        box-shadow:0 0 36px ${dead ? 'rgba(255,75,69,0.4)' : 'rgba(52,211,153,0.28)'};
-        padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-family:'AntonDoc',sans-serif;font-size:30px;color:#fff;letter-spacing:0.03em;">${servers[i]}</span>
-          <span style="font-family:'OswaldDoc',sans-serif;font-size:19px;font-weight:700;padding:3px 10px;border-radius:5px;
-            background:${dead ? '#ff4b45' : '#10b981'};color:#050b09;">${dead ? 'DOWN ✕' : '200 OK'}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'OswaldDoc',sans-serif;font-size:26px;font-weight:700;">
-          <span style="color:${dead ? '#fca5a5' : '#a7f3d0'};">${dead ? 'AUTO-SKIPPED' : 'HEALTHY'}</span>
-          <span style="color:${dead ? '#ff8585' : '#34d399'};">${counts[i]} REQ</span>
-        </div>
-      </div>`;
-    }).join('')}
-
-    <div style="position:absolute;left:50%;top:1310px;transform:translateX(-50%);width:860px;text-align:center;
-      font-family:'OswaldDoc',sans-serif;font-size:36px;font-weight:700;letter-spacing:0.04em;
-      padding:18px 28px;border-radius:10px;
-      background:${isDead ? 'rgba(6,48,36,0.92)' : 'rgba(8,28,42,0.9)'};
-      border:2.5px solid ${isDead ? '#34d399' : '#22d3ee'};color:${isDead ? '#86efac' : '#e0f2fe'};
-      box-shadow:0 18px 36px rgba(0,0,0,0.55);">
-      ${isDead ? 'SERVER C CRASH? AUTO-SKIPPED • ZERO DOWNTIME!' : 'EVERY REQUEST BALANCED ACROSS HEALTHY SERVERS'}
-    </div>
-  `;
+    ${clientYs.map((cy, i) => `<div style="position:absolute;left:58px;top:${cy-52}px;width:136px;height:104px;border-radius:16px;z-index:10;background:rgba(10,28,38,0.94);border:2.5px solid rgba(142,243,255,0.65);display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-size:38px;">${['📱','💻','🌐'][i]}</span><span style="font-family:'OswaldDoc',sans-serif;font-size:20px;color:#8ef3ff;margin-top:4px;">USER ${i+1}</span></div>`).join('')}
+    <div style="position:absolute;left:${lbX-112}px;top:${lbY-118}px;width:224px;height:236px;border-radius:30px;z-index:12;transform:scale(${easeOutBack(clamp(bt/0.42)) * (1 + Math.sin(bt*5)*0.03)});background:linear-gradient(160deg,#0f2f3d,#081924);border:4px solid #22d3ee;box-shadow:0 0 60px rgba(34,211,238,0.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;"><div style="font-size:64px;">⚖️</div><div style="font-family:'AntonDoc',sans-serif;font-size:34px;color:#fff;margin-top:10px;line-height:1.05;">LOAD<br>BALANCER</div></div>
+    ${srvYs.map((sy, i) => { const dead = isDead && i === 2; return `<div style="position:absolute;left:${srvX-142}px;top:${sy-68}px;width:284px;height:136px;border-radius:18px;z-index:10;background:${dead?'rgba(64,12,12,0.94)':'rgba(10,34,30,0.94)'};border:3px solid ${dead?'#ff4b45':'#34d399'};padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'AntonDoc',sans-serif;font-size:30px;color:#fff;">${servers[i]}</span><span style="font-family:'OswaldDoc',sans-serif;font-size:19px;font-weight:700;padding:3px 10px;border-radius:5px;background:${dead?'#ff4b45':'#10b981'};color:#050b09;">${dead?'DOWN ✕':'200 OK'}</span></div><div style="display:flex;justify-content:space-between;font-family:'OswaldDoc',sans-serif;font-size:26px;font-weight:700;"><span style="color:${dead?'#fca5a5':'#a7f3d0'};">${dead?'AUTO-SKIPPED':'HEALTHY'}</span><span style="color:${dead?'#ff8585':'#34d399'};">${counts[i]} REQ</span></div></div>`; }).join('')}`;
 }
 
-function overlayTags(ov, bt, dur) {
-  return (ov.tags || []).map((tg, i) => {
-    const delay = tg.delay ?? i * 0.45;
-    const p = easeOutBack(clamp((bt - delay) / 0.4));
-    if (p <= 0.01) return '';
+/* ---------- NEW v3: Live Animated Token Bucket Simulation ---------- */
+function overlayTokenBucket(ov, bt, dur) {
+  // Timeline matches TokenBucketRateLimiterDemo.java (capacity=3, refill=2/sec)
+  // 0..1.5s: full bucket (3 golden tokens) + steady drip glow
+  // 1.5..6.0s: Alice bursts 5 requests (1=200, 2=200, 3=200, 4=429, 5=429)
+  // 6.0..8.5s: Bob sends 1 req (independent bucket = 200 OK!)
+  // 8.5..end:  Refill +2 tokens drop in, Alice req 6 & 7 turn 200 OK again!
+  const pScale = clamp(dur / 15.0, 0.72, 1.35);
+  const t = bt / pScale;
+
+  let aliceTokens = 3;
+  const reqs = [];
+  const events = [
+    { at: 1.4, label: 'ALICE REQ #1', ok: true,  tk: 2 },
+    { at: 2.3, label: 'ALICE REQ #2', ok: true,  tk: 1 },
+    { at: 3.2, label: 'ALICE REQ #3', ok: true,  tk: 0 },
+    { at: 4.3, label: 'ALICE REQ #4', ok: false, tk: 0 },
+    { at: 5.2, label: 'ALICE REQ #5', ok: false, tk: 0 },
+  ];
+  for (const e of events) {
+    if (t >= e.at) { aliceTokens = e.tk; reqs.push(e); }
+  }
+  const bobActive = t >= 6.4;
+  const bobTokens = bobActive ? 2 : 3;
+  const refill1 = t >= 8.9;
+  const refill2 = t >= 9.9;
+  if (refill1) aliceTokens = 1;
+  if (refill2) aliceTokens = 2;
+  const recoverReq = t >= 11.1;
+  if (recoverReq) aliceTokens = 1;
+
+  // Falling golden refill drip animation
+  const dripPhase = (bt * 1.15) % 1.0;
+  const dripY = lerp(585, 745, easeInOutSine(dripPhase));
+  const dripAlpha = dripPhase < 0.88 ? 1 : 0;
+
+  const coinSlot = (idx, filled) => {
+    const fillScale = filled ? 1 : 0.15;
+    const fillOp = filled ? 1 : 0.18;
+    const bob = filled ? Math.sin(bt * 4.2 + idx * 0.8) * 3 : 0;
     return `
-      <div class="ed-tag" style="
-        left:${tg.x}px; top:${tg.y}px;
-        background:${tg.bg || '#111827ee'};
-        color:${tg.ink || '#fff'};
-        border:3px solid ${tg.border || '#ff9d3b'};
-        font-size:${tg.size || 32}px;
-        transform:translate(-50%,-50%) rotate(${tg.rot || 0}deg) scale(${p});
-        white-space:nowrap;
-      ">${tg.text}</div>`;
-  }).join('');
-}
+      <div style="width:210px;height:58px;border-radius:999px;
+        transform:translateY(${bob}px) scale(${fillScale});opacity:${fillOp};
+        background:${filled ? 'linear-gradient(180deg,#ffe082 0%,#f59e0b 55%,#b45309 100%)' : 'rgba(255,255,255,0.08)'};
+        border:3px solid ${filled ? '#fff3c4' : 'rgba(148,163,184,0.35)'};
+        box-shadow:${filled ? '0 0 28px rgba(251,191,36,0.72), inset 0 4px 6px rgba(255,255,255,0.55)' : 'none'};
+        display:flex;align-items:center;justify-content:center;
+        font-family:'AntonDoc',sans-serif;font-size:26px;color:#451a03;letter-spacing:0.06em;">
+        ${filled ? '● TOKEN' : ''}
+      </div>`;
+  };
 
-function overlayPolaroids(ov, bt, dur) {
-  const cards = ov.cards || [];
-  const noteDelay = ov.note_delay ?? 2.4;
-  const np = easeOutBack(clamp((bt - noteDelay) / 0.45));
+  const statusText = recoverReq ? 'REFILL COMPLETE → 200 OK AGAIN!' :
+    (refill1 ? 'REFILLING: +2 TOKENS / SEC...' :
+    (bobActive ? 'BOB HAS HIS OWN BUCKET (UNAFFECTED!)' :
+    (t >= 4.3 ? 'BUCKET EMPTY → 429 BLOCKED!' : 'CAPACITY = 3 TOKENS (BURST FRIENDLY)')));
+  const statusColor = recoverReq ? '#34d399' :
+    (refill1 ? '#fbbf24' :
+    (bobActive ? '#38bdf8' :
+    (t >= 4.3 ? '#ff4b45' : '#fde68a')));
+
   return `
-    ${cards.map((c, i) => {
-      const p = easeOutBack(clamp((bt - (c.delay ?? i * 0.35)) / 0.4));
-      if (p <= 0.01) return '';
-      return `
-        <div style="position:absolute;left:${c.x}px;top:${c.y}px;width:${c.w || 280}px;
-          background:#faf6ec;padding:18px 18px 26px 18px;border-radius:4px;
-          transform:translate(-50%,-50%) rotate(${c.rot || 0}deg) scale(${p});
-          box-shadow:0 22px 40px rgba(0,0,0,0.65);text-align:center;">
-          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);
-            width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a59,#991b1b);
-            box-shadow:0 4px 8px rgba(0,0,0,0.5);"></div>
-          <div style="background:${c.bg || '#1e293b'};padding:24px 12px;border-radius:2px;
-            font-family:'AntonDoc',sans-serif;font-size:40px;color:${c.color || '#fff'};letter-spacing:0.04em;">
-            ${c.title}
-          </div>
-          <div style="font-family:'CaveatDoc',cursive;font-size:32px;font-weight:700;color:#27211b;margin-top:12px;">
-            ${c.sub}
-          </div>
-        </div>`;
-    }).join('')}
+    <!-- Refill brass spout -->
+    <div style="position:absolute;left:310px;top:520px;transform:translateX(-50%);width:150px;height:66px;border-radius:12px 12px 24px 24px;
+      background:linear-gradient(90deg,#78521b,#d4a04a,#6b4715);border:3px solid #fef3c7;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,0.55);z-index:12;">
+      <span style="font-family:'OswaldDoc',sans-serif;font-size:22px;font-weight:700;color:#1c1917;letter-spacing:0.06em;">+2 / SEC</span>
+    </div>
 
-    ${ov.note && np > 0.01 ? `
-      <div class="sticky-note" style="left:540px;top:1430px;width:850px;background:#fef3c7;
-        font-size:48px;color:#1c1917;transform:translate(-50%,-50%) rotate(-1.5deg) scale(${np});
-        border:3px solid #d97706;">
-        ${ov.note}
-      </div>` : ''}
+    <!-- Falling token drop -->
+    <div style="position:absolute;left:310px;top:${dripY}px;transform:translate(-50%,-50%);
+      width:36px;height:36px;border-radius:50%;opacity:${dripAlpha};z-index:8;
+      background:radial-gradient(circle at 35% 35%,#fffbeb,#f59e0b 68%,#92400e);
+      box-shadow:0 0 26px rgba(251,191,36,0.85);"></div>
+
+    <!-- Alice's Glass & Brass Token Bucket -->
+    <div style="position:absolute;left:130px;top:730px;width:360px;height:330px;border-radius:18px 18px 46px 46px;
+      background:linear-gradient(180deg,rgba(15,40,52,0.55),rgba(10,25,36,0.9));
+      border:6px solid #d4a04a;border-top:none;
+      box-shadow:0 26px 50px rgba(0,0,0,0.6), inset 0 -10px 30px rgba(34,211,238,0.12);
+      display:flex;flex-direction:column-reverse;align-items:center;gap:14px;padding:24px 20px;z-index:10;">
+      ${coinSlot(0, aliceTokens >= 1)}
+      ${coinSlot(1, aliceTokens >= 2)}
+      ${coinSlot(2, aliceTokens >= 3)}
+    </div>
+    <div style="position:absolute;left:310px;top:1098px;transform:translateX(-50%);text-align:center;">
+      <div style="font-family:'AntonDoc',sans-serif;font-size:38px;color:#fff;letter-spacing:0.04em;">ALICE'S BUCKET</div>
+      <div class="mono" style="font-size:24px;font-weight:700;color:${aliceTokens===0?'#ff6b6b':'#fbbf24'};margin-top:4px;">${aliceTokens} / 3 TOKENS LEFT</div>
+    </div>
+
+    <!-- Live Request Log Column (Right) -->
+    <div style="position:absolute;left:560px;top:560px;width:445px;display:flex;flex-direction:column;gap:16px;z-index:12;">
+      ${events.map(e => {
+        const show = t >= e.at;
+        const p = show ? easeOutBack(clamp((t - e.at) / 0.35)) : 0;
+        return `
+        <div style="transform:translateX(${(1-clamp(p))*36}px) scale(${0.92 + 0.08*clamp(p)});opacity:${show ? 1 : 0.14};
+          padding:16px 22px;border-radius:12px;
+          background:${show ? (e.ok ? 'rgba(6,78,59,0.92)' : 'rgba(127,29,29,0.94)') : 'rgba(15,23,42,0.55)'};
+          border:2.5px solid ${show ? (e.ok ? '#34d399' : '#ff4b45') : 'rgba(148,163,184,0.22)'};
+          display:flex;justify-content:space-between;align-items:center;
+          box-shadow:${show ? '0 10px 24px rgba(0,0,0,0.45)' : 'none'};">
+          <span style="font-family:'OswaldDoc',sans-serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:0.04em;">${e.label}</span>
+          <span class="mono" style="font-size:22px;font-weight:900;color:${show ? (e.ok ? '#6ee7b7' : '#fca5a5') : '#64748b'};">
+            ${show ? (e.ok ? '200 OK' : '429 BLOCK') : 'WAITING'}
+          </span>
+        </div>`;
+      }).join('')}
+
+      ${recoverReq ? `
+        <div style="transform:scale(${easeOutBack(clamp((t-11.1)/0.38))});padding:16px 22px;border-radius:12px;
+          background:rgba(6,95,70,0.95);border:3px solid #6ee7b7;display:flex;justify-content:space-between;align-items:center;gap:12px;
+          box-shadow:0 0 32px rgba(52,211,153,0.45);">
+          <span style="font-family:'OswaldDoc',sans-serif;font-size:25px;font-weight:700;color:#fff;white-space:nowrap;">ALICE REQ #6 • REFILL</span>
+          <span class="mono" style="font-size:22px;font-weight:900;color:#a7f3d0;white-space:nowrap;">200 OK ✓</span>
+        </div>` : ''}
+    </div>
+
+    <!-- Independent Bob Bucket Card -->
+    <div style="position:absolute;left:130px;top:1215px;width:875px;padding:24px 32px;border-radius:18px;
+      background:rgba(12,32,52,0.92);border:3px solid ${bobActive ? '#38bdf8' : 'rgba(56,189,248,0.35)'};
+      display:flex;align-items:center;justify-content:space-between;
+      transform:scale(${bobActive ? 1.02 : 0.98});box-shadow:${bobActive ? '0 0 40px rgba(56,189,248,0.35)' : 'none'};">
+      <div>
+        <div style="font-family:'AntonDoc',sans-serif;font-size:36px;color:#fff;letter-spacing:0.03em;">BOB'S SEPARATE BUCKET</div>
+        <div style="font-family:'OswaldDoc',sans-serif;font-size:24px;color:#7dd3fc;margin-top:4px;">ALICE BLOCKED? BOB IS 100% UNAFFECTED!</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="mono" style="font-size:30px;font-weight:900;color:${bobActive ? '#6ee7b7' : '#38bdf8'};">${bobActive ? '200 OK ✓' : 'READY'}</div>
+        <div class="mono" style="font-size:22px;color:#fde68a;margin-top:4px;">${bobTokens} / 3 TOKENS</div>
+      </div>
+    </div>
+
+    <!-- Live Status Banner -->
+    <div style="position:absolute;left:50%;top:1388px;transform:translateX(-50%);width:875px;text-align:center;
+      padding:18px 26px;border-radius:12px;background:rgba(6,16,24,0.92);border:3px solid ${statusColor};
+      font-family:'OswaldDoc',sans-serif;font-size:34px;font-weight:700;color:${statusColor};letter-spacing:0.05em;">
+      ${statusText}
+    </div>
   `;
 }
 
-function overlayCounter(ov, bt, dur) {
-  const prog = easeOutCubic(clamp(bt / Math.max(dur * 0.8, 1.5)));
-  const count = Math.round(lerp(ov.from ?? 1, ov.to ?? 50, prog));
+function overlayHeaders429(ov, bt) {
+  const rows = [
+    { k: 'HTTP/1.1', v: '429 Too Many Requests', c: '#ff6b6b', delay: 0.1 },
+    { k: 'X-RateLimit-Limit:', v: '60 req / min', c: '#fbbf24', delay: 0.55 },
+    { k: 'X-RateLimit-Remaining:', v: '0', c: '#ff8585', delay: 0.95 },
+    { k: 'Retry-After:', v: '30 seconds', c: '#6ee7b7', delay: 1.35 },
+  ];
   return `
-    <div style="position:absolute;right:78px;top:520px;transform:rotate(3deg) scale(${easeOutBack(clamp(bt/0.4))});
-      background:#1a1510;border:4px solid #d4a04a;border-radius:12px;padding:12px 26px;
-      box-shadow:0 18px 36px rgba(0,0,0,0.65);text-align:center;">
-      <div style="font-family:'AntonDoc',sans-serif;font-size:74px;line-height:0.95;color:#ffbe45;">${count}${ov.suffix || '×'}</div>
-      <div style="font-family:'OswaldDoc',sans-serif;font-size:21px;font-weight:700;letter-spacing:0.12em;color:#f5e6c8;margin-top:4px;">${ov.label || 'REQUESTS'}</div>
+    <div style="position:absolute;left:84px;right:84px;top:490px;
+      background:rgba(10,8,8,0.91);border:3px solid #d4a04a;border-radius:18px;
+      padding:30px 36px;box-shadow:0 24px 54px rgba(0,0,0,0.75);">
+      <div style="font-family:'OswaldDoc',sans-serif;font-size:24px;color:#fde68a;letter-spacing:0.14em;margin-bottom:18px;">
+        RESPONSE HEADERS SENT TO CLIENT
+      </div>
+      ${rows.map(r => {
+        const p = easeOutBack(clamp((bt - r.delay) / 0.38));
+        return `<div style="display:flex;justify-content:space-between;align-items:center;
+          padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.12);
+          opacity:${clamp(p)};transform:translateX(${(1-clamp(p))*-24}px);">
+          <span class="mono" style="font-size:26px;color:#e2e8f0;font-weight:600;">${r.k}</span>
+          <span class="mono" style="font-size:28px;color:${r.c};font-weight:900;">${r.v}</span>
+        </div>`;
+      }).join('')}
     </div>`;
 }
 
-/* ---------- Deterministic Frame Render ---------- */
+function overlayTags(ov, bt) {
+  return (ov.tags || []).map((tg, i) => {
+    const p = easeOutBack(clamp((bt - (tg.delay ?? i * 0.42)) / 0.42));
+    if (p <= 0.01) return '';
+    return `<div class="ed-tag" style="left:${tg.x}px;top:${tg.y}px;background:${tg.bg || '#111827ee'};color:${tg.ink || '#fff'};border:3px solid ${tg.border || '#ff9d3b'};font-size:${tg.size || 32}px;transform:translate(-50%,-50%) rotate(${tg.rot || 0}deg) scale(${p});white-space:nowrap;">${tg.text}</div>`;
+  }).join('');
+}
+
+function overlayPolaroids(ov, bt) {
+  const np = easeOutBack(clamp((bt - (ov.note_delay ?? 2.0)) / 0.45));
+  return `
+    ${(ov.cards || []).map((c, i) => {
+      const p = easeOutBack(clamp((bt - (c.delay ?? i * 0.32)) / 0.42));
+      if (p <= 0.01) return '';
+      return `<div style="position:absolute;left:${c.x}px;top:${c.y}px;width:${c.w || 280}px;background:#faf6ec;padding:18px 18px 26px;border-radius:4px;transform:translate(-50%,-50%) rotate(${c.rot || 0}deg) scale(${p});box-shadow:0 22px 40px rgba(0,0,0,0.65);text-align:center;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a59,#991b1b);box-shadow:0 4px 8px rgba(0,0,0,0.5);"></div>
+        <div style="background:${c.bg || '#1e293b'};padding:24px 12px;border-radius:2px;font-family:'AntonDoc',sans-serif;font-size:40px;color:${c.color || '#fff'};letter-spacing:0.04em;">${c.title}</div>
+        <div style="font-family:'CaveatDoc',cursive;font-size:32px;font-weight:700;color:#27211b;margin-top:12px;">${c.sub}</div>
+      </div>`;
+    }).join('')}
+    ${ov.note && np > 0.01 ? `<div class="sticky-note" style="left:540px;top:1435px;width:860px;background:#fef3c7;font-size:46px;color:#1c1917;transform:translate(-50%,-50%) rotate(-1.5deg) scale(${np});border:3px solid #d97706;">${ov.note}</div>` : ''}`;
+}
+
+function overlayCounter(ov, bt, dur) {
+  const count = Math.round(lerp(ov.from ?? 1, ov.to ?? 50, easeOutCubic(clamp(bt / Math.max(dur * 0.78, 1.4)))));
+  return `<div style="position:absolute;right:78px;top:510px;transform:rotate(3deg) scale(${easeOutBack(clamp(bt/0.42))});background:#1a1510;border:4px solid #d4a04a;border-radius:12px;padding:12px 26px;box-shadow:0 18px 36px rgba(0,0,0,0.65);text-align:center;">
+    <div style="font-family:'AntonDoc',sans-serif;font-size:74px;line-height:0.95;color:#ffbe45;">${count}${ov.suffix || '×'}</div>
+    <div style="font-family:'OswaldDoc',sans-serif;font-size:21px;font-weight:700;letter-spacing:0.12em;color:#f5e6c8;margin-top:4px;">${ov.label || 'REQUESTS'}</div>
+  </div>`;
+}
+
+/* ==================== SILKY 30FPS TRANSITION ENGINE ==================== */
+
 window.renderAt = function(t) {
   if (!DATA) return;
   const total = DATA.total_duration;
@@ -585,85 +644,128 @@ window.renderAt = function(t) {
   const dur = Math.max(0.2, beat.end - beat.start);
   const frac = clamp(bt / dur);
 
-  // Determine shot (Ken Burns continuous motion across consecutive beats sharing the same image!)
   const currImg = `${BASE_IMG_URL}/${beat.image}`;
   const prevImg = prev ? `${BASE_IMG_URL}/${prev.image}` : currImg;
   const isNewImage = !prev || prev.image !== beat.image;
 
+  // Smooth Ken Burns motion (sine easing — zero abrupt start/stop!)
   const cam = beat.camera || {};
-  const s0 = cam.scale_from ?? 1.0;
-  const s1 = cam.scale_to ?? 1.09;
-  const x0 = cam.x_from ?? 0, x1 = cam.x_to ?? 0;
-  const y0 = cam.y_from ?? 0, y1 = cam.y_to ?? -16;
-  const scale = lerp(s0, s1, easeInOut(frac));
-  const tx = lerp(x0, x1, easeInOut(frac));
-  const ty = lerp(y0, y1, easeInOut(frac));
+  const kbE = easeInOutSine(frac);
+  const scale = lerp(cam.scale_from ?? 1.0, cam.scale_to ?? 1.09, kbE);
+  const tx = lerp(cam.x_from ?? 0, cam.x_to ?? 0, kbE);
+  const ty = lerp(cam.y_from ?? 0, cam.y_to ?? -16, kbE);
 
   const bgCurr = document.getElementById('bgCurr');
   const bgPrev = document.getElementById('bgPrev');
-  const fadeT = isNewImage ? clamp(bt / 0.30) : 1.0;
+  const cutFlash = document.getElementById('cutFlash');
+
+  const trDur = 0.62;
+  const trRaw = isNewImage ? clamp(bt / trDur) : 1.0;
+  const tr = easeInOutQuint(trRaw);
+  const trType = beat.transition || 'zoom_dissolve';
 
   bgCurr.style.backgroundImage = `url('${currImg}')`;
-  bgCurr.style.opacity = easeOutCubic(fadeT);
-  bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+  bgCurr.style.clipPath = 'none';
+  bgCurr.style.filter = 'none';
+  bgPrev.style.clipPath = 'none';
+  bgPrev.style.filter = 'none';
+  cutFlash.style.opacity = '0';
 
-  if (isNewImage && fadeT < 1.0 && prev) {
+  if (isNewImage && trRaw < 1.0 && prev) {
     bgPrev.style.backgroundImage = `url('${prevImg}')`;
-    bgPrev.style.opacity = 1.0;
-    bgPrev.style.transform = `scale(${(prev.camera?.scale_to ?? 1.08).toFixed(4)})`;
+    bgPrev.style.opacity = '1';
+    const ps = prev.camera?.scale_to ?? 1.08;
+    const px = prev.camera?.x_to ?? 0;
+    const py = prev.camera?.y_to ?? -14;
+
+    if (trType === 'zoom_dissolve') {
+      bgPrev.style.transform = `scale(${(ps + tr * 0.11).toFixed(4)}) translate(${px}px, ${py}px)`;
+      bgPrev.style.filter = `blur(${(tr * 9).toFixed(1)}px)`;
+      bgCurr.style.opacity = tr.toFixed(4);
+      bgCurr.style.transform = `scale(${(scale + (1 - tr) * 0.08).toFixed(4)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+      bgCurr.style.filter = `blur(${((1 - tr) * 7).toFixed(1)}px)`;
+      cutFlash.style.opacity = (Math.sin(trRaw * Math.PI) * 0.09).toFixed(3);
+    } else if (trType === 'slide_left') {
+      bgPrev.style.transform = `scale(${ps}) translate(${(px - tr * 190).toFixed(1)}px, ${py}px)`;
+      bgPrev.style.opacity = (1 - tr * 0.55).toFixed(4);
+      bgCurr.style.opacity = '1';
+      bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${(tx + (1 - tr) * 1080).toFixed(1)}px, ${ty.toFixed(1)}px)`;
+    } else if (trType === 'slide_up') {
+      bgPrev.style.transform = `scale(${ps}) translate(${px}px, ${(py - tr * 140).toFixed(1)}px)`;
+      bgPrev.style.opacity = (1 - tr * 0.5).toFixed(4);
+      bgCurr.style.opacity = '1';
+      bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(1)}px, ${(ty + (1 - tr) * 1920).toFixed(1)}px)`;
+    } else if (trType === 'wipe_paper') {
+      bgPrev.style.transform = `scale(${(ps + tr * 0.04).toFixed(4)}) translate(${px}px, ${py}px)`;
+      bgCurr.style.opacity = '1';
+      const rightInset = ((1 - tr) * 100).toFixed(2);
+      bgCurr.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+    } else {
+      bgPrev.style.transform = `scale(${ps}) translate(${px}px, ${py}px)`;
+      bgCurr.style.opacity = tr.toFixed(4);
+      bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+    }
   } else {
-    bgPrev.style.opacity = 0;
+    bgPrev.style.opacity = '0';
+    bgCurr.style.opacity = '1';
+    bgCurr.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
   }
 
-  // Ambient floating warm dust / embers / sparkles
+  // Subtle ambient warm dust / embers
   const mood = beat.accent || 'amber';
   document.getElementById('ambientLayer').innerHTML = renderAmbient(t, SOLID[mood] || '#ffbe45', beat.motes ?? 14);
 
-  // Upper-left condensed punch headline
+  // Smooth headline entrance AND graceful exit right before next beat cut!
   const hlTop = document.getElementById('hlTop');
   const hlBig = document.getElementById('hlBig');
   const hlSub = document.getElementById('hlSub');
+  const exitFade = bi < beats.length - 1 ? clamp((dur - bt) / 0.28) : 1.0;
 
-  const topIn = easeOutCubic(clamp(bt / 0.30));
-  const bigIn = easeOutBack(clamp((bt - 0.14) / 0.38));
+  const topIn = easeOutExpo(clamp((bt - (isNewImage ? 0.14 : 0.0)) / 0.42));
+  const bigIn = easeOutBack(clamp((bt - (isNewImage ? 0.28 : 0.10)) / 0.44));
 
   hlTop.textContent = beat.headline_top || '';
-  hlTop.style.opacity = topIn;
-  hlTop.style.transform = `translateY(${(1 - topIn) * 26}px)`;
+  hlTop.style.opacity = (topIn * exitFade).toFixed(3);
+  hlTop.style.transform = `translateY(${((1 - topIn) * 30).toFixed(1)}px)`;
 
   hlBig.textContent = beat.headline_big || '';
-  hlBig.style.fontSize = `${beat.big_size || 104}px`;
+  hlBig.style.fontSize = `${beat.big_size || 102}px`;
   hlBig.style.backgroundImage = ACCENTS[mood] || ACCENTS.amber;
-  hlBig.style.opacity = clamp(bigIn);
+  hlBig.style.opacity = (clamp(bigIn) * exitFade).toFixed(3);
   hlBig.style.transformOrigin = 'left center';
-  hlBig.style.transform = `translateY(${(1 - clamp(bigIn)) * 30}px) scale(${lerp(0.92, 1.0, clamp(bigIn))})`;
+  hlBig.style.transform = `translateY(${((1 - clamp(bigIn)) * 34).toFixed(1)}px) scale(${lerp(0.91, 1.0, clamp(bigIn)).toFixed(4)})`;
 
   if (beat.subtag) {
-    const subIn = easeOutCubic(clamp((bt - 0.32) / 0.35));
+    const subIn = easeOutCubic(clamp((bt - 0.44) / 0.38));
     hlSub.style.display = 'inline-block';
     hlSub.textContent = beat.subtag;
     hlSub.style.borderLeftColor = SOLID[mood] || '#ff9f2e';
-    hlSub.style.opacity = subIn;
-    hlSub.style.transform = `translateX(${(1 - subIn) * -22}px)`;
+    hlSub.style.opacity = (subIn * exitFade).toFixed(3);
+    hlSub.style.transform = `translateX(${((1 - subIn) * -26).toFixed(1)}px)`;
   } else {
     hlSub.style.display = 'none';
   }
 
-  // Diegetic overlay
+  // Diegetic overlay with gentle cross-fade exit
   const ov = beat.overlay;
   const layer = document.getElementById('overlayLayer');
+  const nextSameGrp = bi < beats.length - 1 && beat.overlay_group && beats[bi + 1].overlay_group === beat.overlay_group;
+  const ovExit = nextSameGrp ? 1.0 : exitFade;
+  layer.style.opacity = ovExit.toFixed(3);
   if (!ov) {
     layer.innerHTML = '';
   } else {
-    // Allow overlay to persist across beats sharing overlay_group using elapsed group time
     const obt = beat.overlay_elapsed !== undefined ? beat.overlay_elapsed : bt;
     const odur = beat.overlay_duration !== undefined ? beat.overlay_duration : dur;
     switch (ov.type) {
-      case 'sticky_notes': layer.innerHTML = overlayStickyNotes(ov, obt, odur); break;
+      case 'sticky_notes': layer.innerHTML = overlayStickyNotes(ov, obt); break;
       case 'gauge_503':    layer.innerHTML = overlayGauge503(ov, obt, odur); break;
-      case 'arch_flow':    layer.innerHTML = overlayArchFlow(ov, obt, odur); break;
-      case 'tags':         layer.innerHTML = overlayTags(ov, obt, odur); break;
-      case 'polaroids':    layer.innerHTML = overlayPolaroids(ov, obt, odur); break;
+      case 'arch_flow':    layer.innerHTML = overlayArchFlow(ov, obt); break;
+      case 'token_bucket': layer.innerHTML = overlayTokenBucket(ov, obt, odur); break;
+      case 'headers_429':  layer.innerHTML = overlayHeaders429(ov, obt); break;
+      case 'tags':         layer.innerHTML = overlayTags(ov, obt); break;
+      case 'polaroids':    layer.innerHTML = overlayPolaroids(ov, obt); break;
       case 'counter':      layer.innerHTML = overlayCounter(ov, obt, odur); break;
       default:             layer.innerHTML = '';
     }
