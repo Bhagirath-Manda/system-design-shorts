@@ -14,5 +14,21 @@
       "detail": "pending_credentials: INSTAGRAM_USER_ID or INSTAGRAM_ACCESS_TOKEN missing"
     },
     "updated_at": "2026-12-28T21:53:46.796628+00:00"
+  },
+  {
+    "slug": "day-01-topic-2-rate-limiting",
+    "day": 1,
+    "topic_number": 2,
+    "title": "Rate Limiting (Token Bucket)",
+    "duration_sec": 111.26,
+    "youtube": {
+      "status": "pending_credentials",
+      "detail": "pending_credentials: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, or YOUTUBE_REFRESH_TOKEN missing"
+    },
+    "instagram": {
+      "status": "pending_credentials",
+      "detail": "pending_credentials: INSTAGRAM_USER_ID or INSTAGRAM_ACCESS_TOKEN missing"
+    },
+    "updated_at": "2026-12-29T20:43:44.508911+00:00"
   }
 ]
